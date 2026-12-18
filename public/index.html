@@ -1,21 +1,32 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Remit Balance</title>
-    
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <link rel="icon" href="https://www.reshot.com/preview-assets/icons/AR4D3LNEV2/currency-exchange-AR4D3LNEV2.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
-    <style>
-      * { font-family: 'Inter', system-ui, sans-serif; }
-    </style>
+    <meta name="theme-color" content="#0B7A63">
+    <meta name="description" content="قبل ما تحوّل، اعرف الأرجح — Know the cheaper route before you convert">
+    <title>Arjah أرجح</title>
+
+    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/svg+xml" href="%PUBLIC_URL%/favicon.svg">
+    <link rel="apple-touch-icon" href="%PUBLIC_URL%/apple-touch-icon.png">
+    <link rel="manifest" href="%PUBLIC_URL%/manifest.json">
+
+    <script>
+      // Apply the saved language / theme before React loads, so the page never flashes the wrong one.
+      (function () {
+        try {
+          var s = JSON.parse(localStorage.getItem('awfar:v1') || 'null') || {};
+          var root = document.documentElement;
+          if (s.lang === 'en') { root.lang = 'en'; root.dir = 'ltr'; }
+          var dark = s.theme ? s.theme === 'dark' : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          root.setAttribute('data-theme', dark ? 'dark' : 'light');
+        } catch (e) {}
+      })();
+    </script>
   </head>
-  <body class="min-h-screen bg-zinc-950 text-white antialiased">
+  <body>
+    <noscript>Arjah أرجح needs JavaScript to run.</noscript>
     <div id="root"></div>
   </body>
 </html>
