@@ -2,5 +2,43 @@
   <rect width="28" height="20" fill="#FFFFFF"/>
   <rect width="28" height="6.67" fill="#CE1126"/>
   <rect y="13.33" width="28" height="6.67" fill="#000000"/>
-  <path d="M14 7.3c.55 0 .95.4.95.9v.35l1.9-.75-.55 1.5h.9l-1.35 1.55v1.6h-3.7v-1.6L10.8 9.3h.9l-.55-1.5 1.9.75V8.2c0-.5.4-.9.95-.9z" fill="#C09300"/>
+  <!-- Eagle of Saladin, traced from the Boss's reference on a 310x423 grid (emblem = 95% of the white band). -->
+  <g transform="translate(11.676 6.835) scale(0.01499)">
+    <g fill="#C09300">
+      <!-- head + neck -->
+      <path d="M150 0C165 -1 178 6 182 15L176 22C180 50 186 80 200 105L180 100L172 108L162 100L155 110L148 100L138 108L130 100L110 105C124 80 130 55 132 30L124 28C118 26 113 20 113 12C113 6 118 2 126 2C134 0 142 0 150 0Z"/>
+      <!-- wings: out from the shoulders, then hanging straight down -->
+      <path d="M10 85C10 76 16 72 24 72C50 75 80 90 112 104L96 130V240L0 357V110C0 98 4 90 10 85Z"/>
+      <path d="M300 85C300 76 294 72 286 72C260 75 230 90 198 104L214 130V240L310 357V110C310 98 306 90 300 85Z"/>
+      <!-- legs + tail -->
+      <path d="M96 232L130 262L134 348H40Z"/>
+      <path d="M214 232L180 262L176 348H270Z"/>
+      <path d="M134 262H176V348H134Z"/>
+      <!-- shield -->
+      <path d="M88 136L155 116L222 136V215C222 240 190 258 155 270C120 258 88 240 88 215Z"/>
+      <!-- scroll -->
+      <path d="M28 350H282C296 350 300 364 292 372C300 382 296 398 282 402C232 418 78 418 28 402C14 398 10 382 18 372C10 364 14 350 28 350Z"/>
+    </g>
+    <g fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round">
+      <!-- wing feathers -->
+      <path d="M22 98V330M40 92V308M58 90V286M76 96V264"/>
+      <path d="M288 98V330M270 92V308M252 90V286M234 96V264"/>
+      <!-- leg feathers (zigzag) -->
+      <path d="M86 270L96 260L106 272L116 262L124 274M70 300L82 288L94 302L106 290L118 304L128 294M56 330L70 316L84 332L98 318L112 334L126 322"/>
+      <path d="M224 270L214 260L204 272L194 262L186 274M240 300L228 288L216 302L204 290L192 304L182 294M254 330L240 316L226 332L212 318L198 334L184 322"/>
+      <!-- tail feathers -->
+      <path d="M148 272V340M162 272V340"/>
+      <!-- shield inner line -->
+      <path d="M98 143L155 126L212 143V213C212 236 184 251 155 261C126 251 98 236 98 213Z" stroke-width="3"/>
+      <!-- neck feathers -->
+      <path d="M140 60L146 92M155 58V96M170 60L164 92" stroke-width="3"/>
+    </g>
+    <!-- shield: white centre stripe -->
+    <path d="M136 131L155 126L174 131V250C167 254 161 257 155 259C149 257 143 254 136 250Z" fill="#FFFFFF"/>
+    <!-- eye -->
+    <circle cx="150" cy="11" r="4" fill="#FFFFFF"/>
+    <!-- scroll inside + inscription -->
+    <path d="M34 358H276C286 358 288 366 282 372C288 380 286 392 276 394C230 408 80 408 34 394C24 392 22 380 28 372C22 366 24 358 34 358Z" fill="#FFFFFF"/>
+    <text x="155" y="393" text-anchor="middle" direction="rtl" font-family="'IBM Plex Sans Arabic', Tahoma, 'Segoe UI', sans-serif" font-weight="700" font-size="30" textLength="214" lengthAdjust="spacingAndGlyphs" fill="#C09300">جمهورية مصر العربية</text>
+  </g>
 </svg>
