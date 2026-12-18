@@ -288,8 +288,8 @@ describe('REQ-04 last update date (TC-UPD-02)', () => {
 });
 
 describe('REQ-06 AC3 share file name (TC-SHARE-03)', () => {
-    test('awfar-result-YYYY-MM-DD.png with zero padding', () => {
-        expect(shareFileName(new Date(2026, 11, 18, 20, 15))).toBe('awfar-result-2026-12-18.png');
-        expect(shareFileName(new Date(2026, 0, 5))).toBe('awfar-result-2026-01-05.png');
+    test('arjah-result-YYYY-MM-DD.png with zero padding', () => {
+        expect(shareFileName(new Date(2026, 11, 18, 20, 15))).toBe('arjah-result-2026-12-18.png');
+        expect(shareFileName(new Date(2026, 0, 5))).toBe('arjah-result-2026-01-05.png');
     });
 });

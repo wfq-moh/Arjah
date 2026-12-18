@@ -3,8 +3,8 @@
 
 const STRINGS = {
     ar: {
-        appName: 'أوفر',
-        slogan: 'قبل ما تحوّل، اعرف الأوفر',
+        appName: 'أرجح',
+        slogan: 'قبل ما تحوّل، اعرف الأرجح',
         langButton: 'EN',
         langAria: 'التحويل للإنجليزي',
         themeAriaToDark: 'الوضع الليلي',
@@ -81,7 +81,7 @@ const STRINGS = {
         sharedRates: 'الأسعار',
     },
     en: {
-        appName: 'Awfar',
+        appName: 'Arjah',
         slogan: 'Know the cheaper route before you convert.',
         langButton: 'ع',
         langAria: 'Switch to Arabic',

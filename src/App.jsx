@@ -14,7 +14,7 @@ import { shareResultImage } from './share';
 import Flag from './components/Flag';
 import awfarIcon from './assets/awfar-icon.svg';
 
-const APP_TITLE = 'Awfar أوفر';
+const APP_TITLE = 'Arjah أرجح';
 
 function useMediaQuery(query) {
     const [match, setMatch] = useState(() => typeof window !== 'undefined' && window.matchMedia ? window.matchMedia(query).matches : false);

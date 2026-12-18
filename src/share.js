@@ -44,7 +44,7 @@ export async function buildResultImage(data) {
 
     if (document.fonts && document.fonts.load) {
         // The fonts are split into arabic + latin files (unicode-range), so the sample text asks for both.
-        const sample = 'أوفر Awfar 0123';
+        const sample = 'أرجح Arjah 0123';
         await Promise.all([
             document.fonts.load(`700 40px 'Readex Pro'`, sample),
             document.fonts.load(`500 40px 'Readex Pro'`, sample),
@@ -100,7 +100,7 @@ export async function buildResultImage(data) {
     drawIcon(ctx, iconX, PAD, iconSize);
     const nameX = rtl ? iconX - 28 : iconX + iconSize + 28;
     text(t(lang, 'appName'), nameX, PAD + 58, `700 56px ${HEAD}`, c.ink);
-    text(t(lang, 'slogan'), nameX, PAD + 100, `400 30px ${BODY}`, c.ink2);
+    text(t(lang, 'slogan'), nameX, PAD + 112, `400 30px ${BODY}`, c.ink2);
 
     // corridor + total
     // W2: content is spread over the full height; a footer line (icon + slogan) sits 84px from the bottom.
@@ -197,7 +197,7 @@ export async function shareResultImage(data) {
     const name = shareFileName(new Date());
     const file = typeof File === 'function' ? new File([blob], name, { type: 'image/png' }) : null;
     if (file && navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
-        await navigator.share({ files: [file], title: 'Awfar أوفر' });
+        await navigator.share({ files: [file], title: 'Arjah أرجح' });
         return 'shared';
     }
     const url = URL.createObjectURL(blob);

@@ -135,11 +135,11 @@ export function formatDateTime(value, lang) {
     return `${d.getDate()} ${MONTHS_AR[d.getMonth()]} ${d.getFullYear()}، ${h12}:${mm} ${isPm ? 'م' : 'ص'}`;
 }
 
-// REQ-06 AC3: share file name "awfar-result-YYYY-MM-DD.png" (local date).
+// REQ-06 AC3: share file name "arjah-result-YYYY-MM-DD.png" (local date).
 export function shareFileName(value) {
     const d = value instanceof Date ? value : new Date(value);
     const y = d.getFullYear();
     const m = String(d.getMonth() + 1).padStart(2, '0');
     const day = String(d.getDate()).padStart(2, '0');
-    return `awfar-result-${y}-${m}-${day}.png`;
+    return `arjah-result-${y}-${m}-${day}.png`;
 }
