@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أرجح — UI spec الشاشة الرئيسية v1.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0F1F1C;--ink-2:#4A5A56;--ph:#6B7A76;--paper:#F7F6F2;--surface:#FFFFFF;--line:#E4E2DB;
+  --brand:#0B7A63;--brand-deep:#075443;--tint:#E3F2EC;--accent:#F4B740;--accent-tint:#FDF3DC;--danger:#C0392B;
+  --fh:'Readex Pro','IBM Plex Sans Arabic',system-ui,sans-serif;--fb:'IBM Plex Sans Arabic','Readex Pro',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--fb);line-height:1.65;font-size:16px}
+.num,.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block;font-variant-numeric:tabular-nums}
+h1,h2,h3,h4{font-family:var(--fh);margin:0;line-height:1.3}
+p{margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+.top{background:var(--ink);color:#fff;padding:28px 0 22px}
+.top h1{font-size:26px}
+.top p{color:#C9D3D0;margin-top:8px;max-width:860px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{display:inline-block;border-radius:999px;padding:2px 12px;font-size:13px;font-weight:600}
+.chip.draft{background:var(--accent);color:var(--ink)}
+.chip.req{background:var(--tint);color:var(--brand-deep)}
+.chip.asm{background:#E3EEF9;color:#1F4E79}
+.chip.prop{background:#E8E6F7;color:#3B3483}
+.toc{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.toc a{color:#fff;text-decoration:none;font-size:13px;border:1px solid #33433f;border-radius:999px;padding:3px 10px}
+section{padding:34px 0;border-bottom:1px solid var(--line)}
+section>h2{font-size:22px;margin-bottom:4px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sub{color:var(--ink-2);margin-bottom:18px;max-width:860px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(310px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h3{font-size:16px;margin-bottom:6px}
+.muted{color:var(--ink-2)}
+.small{font-size:14px}
+ul.clean{margin:6px 0 0;padding-inline-start:20px}
+ul.clean li{margin:4px 0}
+table.t{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+table.t th,table.t td{padding:9px 11px;text-align:start;border-bottom:1px solid var(--line);font-size:14px;vertical-align:top}
+table.t th{background:var(--ink);color:#fff;font-weight:600}
+table.t td.en{direction:ltr;text-align:left}
+.scroll{overflow-x:auto}
+.asm-box{background:#F3F8FD;border:1px solid #C9DDF2;border-radius:14px;padding:12px 14px;font-size:15px}
+.prop-box{background:#F4F3FC;border:1px solid #D7D3F2;border-radius:14px;padding:12px 14px;font-size:15px}
+.note{background:var(--accent-tint);border:1px solid #f0d9a2;border-radius:14px;padding:12px 14px;font-size:15px}
+
+/* ---------- product components (preview) ---------- */
+.app{font-family:var(--fb);color:var(--ink)}
+.bar{display:flex;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px 12px}
+.brand{display:flex;align-items:center;gap:8px;font-family:var(--fh);font-weight:700;font-size:20px}
+.brand svg{width:30px;height:30px}
+.tools{display:flex;gap:6px}
+.ib{min-width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;font-weight:600;font-size:14px;color:var(--ink-2)}
+.verdict{background:var(--brand);color:#fff;border-radius:22px;padding:16px}
+.verdict .l{font-size:13px;opacity:.88}
+.verdict .r{font-family:var(--fh);font-size:20px;font-weight:700}
+.verdict .a{font-family:var(--fh);font-size:30px;font-weight:700;line-height:1.25}
+.pill{display:inline-block;margin-top:8px;background:var(--accent);color:var(--ink);border-radius:999px;padding:3px 12px;font-size:14px;font-weight:600}
+.vbtn{margin-top:12px;display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.5);border-radius:12px;padding:8px 14px;font-weight:600;font-size:14px;min-height:44px}
+.vbtn.off{opacity:.45}
+.verdict.neutral{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.verdict.neutral .vbtn{border-color:var(--line)}
+.verdict.err{background:var(--surface);color:var(--ink);border:2px solid var(--danger)}
+.verdict.err .vbtn{border-color:var(--line)}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-size:13px;color:var(--ink-2);font-weight:500}
+.rin{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;direction:ltr;background:var(--surface);min-height:44px}
+.rin span{background:var(--paper);color:var(--ink-2);padding:10px;font-weight:600;font-size:14px;display:grid;place-items:center}
+.rin b{flex:1;padding:10px;font-weight:600}
+.rin.bad{border:2px solid var(--danger)}
+.msg{font-size:13px;color:var(--danger);display:flex;gap:6px;align-items:center}
+.upd{font-size:13px;color:var(--ink-2);border-top:1px dashed var(--line);padding-top:8px;margin-top:8px}
+.route{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--surface);position:relative}
+.route.best{border:2px solid var(--brand);background:var(--tint)}
+.route .tag{position:absolute;top:-11px;inset-inline-end:10px;background:var(--accent);color:var(--ink);border-radius:999px;font-size:12px;font-weight:700;padding:1px 10px}
+.route .n{font-size:14px;font-weight:600;color:var(--ink-2)}
+.route .v{font-family:var(--fh);font-size:22px;font-weight:700}
+.route .how{font-size:12px;color:var(--ink-2);border-top:1px dashed var(--line);margin-top:6px;padding-top:6px}
+.seg{display:flex;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:3px;gap:3px}
+.seg span{flex:1;text-align:center;border-radius:999px;padding:7px 0;font-size:14px;font-weight:600;color:var(--ink-2)}
+.seg span.on{background:var(--surface);color:var(--brand-deep);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+
+/* layout diagram */
+.diag{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));align-items:start}
+.blk{border:2px dashed #cfccc3;border-radius:12px;padding:8px 10px;font-size:13px;background:#fff;margin-bottom:6px}
+.blk.hero{background:var(--brand);color:#fff;border-style:solid;border-color:var(--brand)}
+.blk.res{background:var(--tint)}
+.cols{display:grid;grid-template-columns:7fr 5fr;gap:8px}
+
+/* share image */
+.share{width:270px;height:338px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:7px;font-size:10px;box-shadow:0 8px 20px rgba(0,0,0,.12)}
+.share .b{display:flex;gap:6px;align-items:center;font-family:var(--fh);font-weight:700;font-size:14px}
+.share .b svg{width:20px;height:20px}
+.share .sl{font-size:9px;color:var(--ink-2);margin-top:-4px}
+.share .v{background:var(--brand);color:#fff;border-radius:12px;padding:8px}
+.share .v .a{font-family:var(--fh);font-weight:700;font-size:17px}
+.share .p{display:inline-block;background:var(--accent);color:var(--ink);border-radius:999px;padding:1px 8px;font-weight:600;margin-top:3px}
+.share .rr{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.share .rr div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:5px}
+.share .rr .best{border:1.5px solid var(--brand);background:var(--tint)}
+.share .ft{margin-top:auto;color:var(--ink-2);font-size:9px;border-top:1px dashed var(--line);padding-top:5px}
+footer{padding:26px 0 40px;color:var(--ink-2);font-size:14px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="logo" viewBox="0 0 100 100"><rect width="100" height="100" rx="24" fill="#0B7A63"/><rect x="22" y="35" width="56" height="11" rx="5.5" fill="#fff"/><rect x="33" y="55" width="34" height="11" rx="5.5" fill="#F4B740"/></symbol>
+</defs></svg>
+
+<header class="top">
+  <div class="wrap">
+    <h1>أرجح: الـ UI spec للشاشة الرئيسية</h1>
+    <p>دي المواصفات اللي الـ developer هيبني منها الشاشة الرئيسية الجديدة. اتبنت على الـ scope الحالي، وعلى المتطلبات من <span class="num">REQ-01</span> لحد <span class="num">REQ-09</span> اللي في <span class="num">remit-balance-ba §4.1</span>، وعلى الهوية المعتمدة <span class="num">v1.0</span>. والـ spec ما بتغيّرش أي قاعدة من القواعد <span class="num">BR-01</span> لحد <span class="num">BR-06</span>.</p>
+    <div class="chips">
+      <span class="chip draft">v1.0 معتمدة من الـ Boss يوم <span class="num">2026-12-18</span></span>
+      <span class="chip req">أخضر: مرتبط بمتطلب من الـ BA</span>
+      <span class="chip asm">أزرق: قرار أكده الـ Boss</span>
+      <span class="chip prop">بنفسجي: اقتراح تصميم محتاج تأكيد</span>
+    </div>
+    <nav class="toc">
+      <a href="#s1">الهيكل</a><a href="#s2">الشريط العلوي</a><a href="#s3">كارت النتيجة</a><a href="#s4">التحويل</a><a href="#s5">المصاريف</a><a href="#s6">الأسعار</a><a href="#s7">المقارنة</a><a href="#s8">التفاصيل</a><a href="#s9">مشاركة النتيجة</a><a href="#s10">اللغة والأرقام</a><a href="#s11">الوضع الليلي</a><a href="#s12">الوصول</a><a href="#s13">النصوص</a><a href="#s14">معايير القبول</a><a href="#s15">مفتوح</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- S1 -->
+<section id="s1">
+  <h2>الهيكل وترتيب الشاشة</h2>
+  <p class="sub">الشاشة واحدة، وأي تعديل في أي خانة بيحدّث النتيجة على طول من غير زرار "احسب".</p>
+  <div class="diag">
+    <div class="card"><h3>موبايل أقل من <span class="num">768px</span></h3>
+      <div class="blk">الشريط العلوي: اللوجو، والوضع الليلي، واللغة</div>
+      <div class="blk hero">كارت النتيجة، ومعاه زرار المشاركة</div>
+      <div class="blk">خطوة 1: التحويل</div>
+      <div class="blk">خطوة 2: المصاريف الشهرية</div>
+      <div class="blk">خطوة 3: أسعار النهارده، وآخر تحديث</div>
+      <div class="blk res">خطوة 4: المقارنة</div>
+      <div class="blk res">خطوة 5: التفاصيل لكل مصروف</div>
+      <div class="blk">الفوتر</div>
+      <p class="small muted">عمود واحد، وأقصى عرض <span class="num">480px</span> في النص.</p>
+    </div>
+    <div class="card"><h3>تابلت بالطول من <span class="num">768</span> لحد <span class="num">1023px</span></h3>
+      <div class="blk">الشريط العلوي</div>
+      <div class="cols">
+        <div><div class="blk">1 التحويل</div><div class="blk">2 المصاريف</div></div>
+        <div><div class="blk">3 الأسعار</div></div>
+      </div>
+      <div class="cols">
+        <div><div class="blk hero">النتيجة</div></div>
+        <div><div class="blk res">4 المقارنة</div><div class="blk res">5 التفاصيل</div></div>
+      </div>
+      <p class="small muted">عمودين متساويين، وأقصى عرض للصفحة كلها. المدخلات جنب الأسعار، وتحتهم النتيجة جنب المقارنة. ترتيب <span class="num">v1.1</span> اللي اعتمده الـ Boss.</p>
+    </div>
+    <div class="card"><h3>ديسكتوب من <span class="num">1024px</span> وأكبر</h3>
+      <div class="blk">الشريط العلوي، ومعاه الشعار</div>
+      <div class="cols" style="grid-template-columns:1fr 1fr 1fr">
+        <div><div class="blk">1 التحويل</div><div class="blk">2 المصاريف</div></div>
+        <div><div class="blk">3 الأسعار</div></div>
+        <div><div class="blk hero">النتيجة</div><div class="blk res">4 المقارنة</div><div class="blk res">5 التفاصيل</div></div>
+      </div>
+      <p class="small muted">تلات أعمدة متساوية بعرض الصفحة لحد <span class="num">1360px</span>، والمسافة بينهم <span class="num">16px</span>، وحواف الصفحة <span class="num">24px</span>. الترتيب من ناحية البداية: المدخلات، ثم الأسعار، ثم النتيجة. والهدف إن الصفحة كلها تبان من غير scroll على <span class="num">1280×800</span> و<span class="num">1024×768</span>، وأي تغيير في سعر يبان أثره في النتيجة على طول. مفيش عمود sticky. كروت البنوك تحت بعض جوه عمود الأسعار. الخانات ارتفاعها <span class="num">38px</span> هنا بس، وبالماوس بس، يعني <span class="num">pointer: fine</span>. وعلى اللمس بتفضل <span class="num">44px</span> حسب UI-06، وممكن الصفحة تحتاج scroll بسيط على تابلت بالعرض. ورقم النتيجة <span class="num">26px</span> من <span class="num">1024</span> لحد <span class="num">1279px</span>، و<span class="num">30px</span> من <span class="num">1280px</span>. اعتمده الـ Boss يوم <span class="num">2026-12-18</span>. والشكل في <span class="num">awfar-layout-v1.1-proposal.html</span>.</p>
+    </div>
+  </div>
+  <div class="grid g3" style="margin-top:16px">
+    <div class="card"><h3>المسافات</h3><p class="small muted">كل المسافات مضاعفات <span class="num">4px</span>: <span class="num">4 · 8 · 12 · 16 · 20 · 24 · 32</span>. والكارت جواه <span class="num">16px</span> على الموبايل و<span class="num">20px</span> على الديسكتوب، والمسافة بين الكروت <span class="num">12px</span> على الموبايل و<span class="num">16px</span> على الديسكتوب.</p></div>
+    <div class="card"><h3>الزوايا</h3><p class="small muted">الخانات والأزرار <span class="num">8–12px</span>، والكروت <span class="num">14px</span>، وكارت النتيجة <span class="num">22px</span>، والـ chips والـ segmented دايرية بالكامل.</p></div>
+    <div class="card"><h3>الألوان والخطوط</h3><p class="small muted">من صفحة الهوية <span class="num">v1.0</span> بس. ولون الـ accent يتستخدم كخلفية تحت نص غامق بس، وعمره ما يبقى لون نص على أبيض.</p></div>
+  </div>
+</section>
+
+<!-- S2 -->
+<section id="s2">
+  <h2>الشريط العلوي <span class="chip req">REQ-01</span><span class="chip req">REQ-05</span></h2>
+  <div class="grid g2">
+    <div class="app" dir="rtl"><div class="bar"><div class="brand"><svg aria-hidden="true"><use href="#logo"/></svg>أرجح</div><div class="tools"><span class="ib" aria-label="الوضع الليلي">☾</span><span class="ib">EN</span></div></div><p class="small muted" style="margin-top:6px">في الواجهة العربي</p></div>
+    <div class="app" dir="ltr"><div class="bar"><div class="brand"><svg aria-hidden="true"><use href="#logo"/></svg>Arjah</div><div class="tools"><span class="ib" aria-label="Dark mode">☾</span><span class="ib">ع</span></div></div><p class="small muted" style="margin-top:6px;direction:rtl;text-align:right">في الواجهة الإنجليزي</p></div>
+  </div>
+  <ul class="clean small" style="margin-top:14px">
+    <li>اللوجو والاسم في أول الشريط. وعلى الديسكتوب الشعار بيظهر جنب الاسم بخط <span class="num">13px</span> ولون ثانوي.</li>
+    <li>زرار اللغة مكتوب عليه <span class="num">EN</span> في الواجهة العربي، و<span class="num">ع</span> في الواجهة الإنجليزي. وده مطابق لـ <span class="num">REQ-01</span>.</li>
+    <li>زرار الوضع الليلي أيقونته قمر في الوضع الفاتح، وشمس في الوضع الليلي. وده مطابق لـ <span class="num">REQ-05</span>.</li>
+    <li>كل زرار مساحته <span class="num">44×44px</span> على الأقل، وليه <span class="num">aria-label</span> مكتوب في جدول النصوص.</li>
+    <li>اسم التطبيق في الواجهة بقى أرجح و<span class="num">Arjah</span>، بقرار الـ Boss يوم <span class="num">2026-12-18</span> إنه يدخل في <span class="num">v1.0.0</span>. الرمز زي ما هو. والاسم بيظهر في الشريط العلوي، والـ <span class="num">title</span>، والـ <span class="num">manifest</span>، وصورة المشاركة. كلمة "الأوفر" جوه الشاشة معناها الأرخص، مش اسم التطبيق، فبتفضل زي ما هي. ومفتاح الحفظ <span class="num">awfar:v1</span> ما يتغيرش، عشان بيانات المستخدم ما تضيعش.</li>
+  </ul>
+</section>
+
+<!-- S3 -->
+<section id="s3">
+  <h2>كارت النتيجة <span class="chip req">BR-01</span><span class="chip req">BR-04</span><span class="chip req">REQ-03</span></h2>
+  <p class="sub">ده أول حاجة المستخدم بيشوفها. فيه الطريق الأوفر، والمبلغ، والتوفير. وليه خمس حالات:</p>
+  <div class="grid g3">
+    <div><div class="verdict"><div class="l">الأوفر ليك</div><div class="r">عن طريق الدولار</div><div class="l">هتدفع</div><div class="a num">6,000.00 SAR</div><span class="pill">هتوفّر <span class="num">153.85 SAR · 2.5%</span></span><br><span class="vbtn">⤴ شارك النتيجة</span></div><p class="small muted" style="margin-top:6px"><b>أ. الدفع</b>: لما المصاريف تبقى بعملة البلد اللي رايحله الفلوس. ده "Minimize" في <span class="num">BR-01</span>.</p></div>
+    <div><div class="verdict"><div class="l">الأوفر ليك</div><div class="r">مباشر</div><div class="l">هيوصل</div><div class="a num">78,000.00 EGP</div><span class="pill">هيوصل زيادة <span class="num">1,950.00 EGP · 2.5%</span></span><br><span class="vbtn">⤴ شارك النتيجة</span></div><p class="small muted" style="margin-top:6px"><b>ب. الاستلام</b>: لما المصاريف تبقى بعملة البلد اللي بتبعت منه، أو بالدولار. ده "Maximize". والأرقام هنا مثال للشكل بس.</p></div>
+    <div><div class="verdict neutral"><div class="l">النتيجة</div><div class="r">الطريقين نفس التكلفة</div><div class="l">هتدفع</div><div class="a num">6,000.00 SAR</div><br><span class="vbtn">⤴ شارك النتيجة</span></div><p class="small muted" style="margin-top:6px"><b>ج. متساويين</b>: لما الفرق بين الطريقين يبقى <span class="num">0.01</span> أو أقل، حسب <span class="num">BR-04</span>. ساعتها ما فيش شارة "الأوفر" ولا مبلغ توفير.</p></div>
+    <div><div class="verdict err"><div class="l">النتيجة</div><div class="r">صحّح الأسعار عشان نحسب</div><div class="a">—</div><br><span class="vbtn off" aria-disabled="true">⤴ شارك النتيجة</span></div><p class="small muted" style="margin-top:6px"><b>د. سعر غلط</b>: لما أي سعر يبقى فاضي أو صفر أو بالسالب، حسب <span class="num">REQ-03</span>. ما فيش أرقام، وزرار المشاركة مقفول، حسب <span class="num">REQ-06</span> وتحديداً <span class="num">AC4</span>.</p></div>
+    <div><div class="verdict neutral"><div class="l">النتيجة</div><div class="r">أضف مصروف عشان نحسبلك</div><div class="a">—</div><br><span class="vbtn off" aria-disabled="true">⤴ شارك النتيجة</span></div><p class="small muted" style="margin-top:6px"><b>هـ. مفيش مصاريف</b>: لما الإجمالي يبقى صفر، بنعرض "—" بدل <span class="num">0</span>، ومن غير شارة "الأوفر" ولا توفير، وزرار المشاركة بيتقفل. ده حسب <span class="num">REQ-03 AC4</span> و<span class="num">REQ-06 AC5</span>.</p></div>
+  </div>
+  <ul class="clean small" style="margin-top:14px">
+    <li>المبلغ بخط <span class="num">Readex 700</span> بحجم <span class="num">30px</span>، والعملة بنفس الحجم بعد الرقم. والمبلغ والعملة بيتعزلوا عن اتجاه النص عشان ما يتقلبوش.</li>
+    <li>النسبة المئوية بتتحسب كده: التوفير ÷ أكبر نتيجة من الاتنين، حسب <span class="num">BR-04</span>، وبتتعرض برقمين عشريين بالكتير.</li>
+    <li>الكارت عليه <span class="num">aria-live="polite"</span>، عشان قارئ الشاشة يقول النتيجة الجديدة لما الأرقام تتغير.</li>
+  </ul>
+</section>
+
+<!-- S4 -->
+<section id="s4">
+  <h2>الخطوة 1: التحويل <span class="chip req">BR-01</span><span class="chip req">BR-06</span></h2>
+  <div class="grid g2">
+    <div class="card">
+      <div style="display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:end">
+        <div class="field"><label>من</label><div class="rin" style="direction:rtl"><b style="font-weight:500">السعودية</b><span>▾</span></div></div>
+        <span class="ib" aria-label="بدّل الاتجاه" style="border-radius:50%;background:var(--tint);color:var(--brand-deep)">⇄</span>
+        <div class="field"><label>إلى</label><div class="rin" style="direction:rtl"><b style="font-weight:500">مصر</b><span>▾</span></div></div>
+      </div>
+      <div class="field" style="margin-top:12px"><label>مصاريفك مكتوبة بعملة</label><div class="seg"><span class="on">EGP</span><span>SAR</span><span>USD</span></div></div>
+      <p class="small muted" style="margin-top:6px">هنحسبلك هتدفع كام <span class="num">SAR</span> عشان تغطيها.</p>
+    </div>
+    <div class="card small">
+      <ul class="clean">
+        <li><b>البلدين</b>: قايمتين فيهم البلاد الخمسة بالاسم. ومفيش أعلام emoji، لأنها بتظهر حروف <span class="num">SA</span> و<span class="num">EG</span> على Windows. والأعلام بتظهر كصور في كروت الأسعار بس، حسب <span class="num">REQ-07</span>.</li>
+        <li><b>مصدر واحد</b>، حسب <span class="num">Q-07</span> اللي الـ Boss أكده: البلدين هنا هم نفس دول كروت الأسعار، فتغيير أي واحد فيهم بيغيّر التاني.</li>
+        <li><b>زرار التبديل</b>: بيبدّل البلدين، وعملة الإدخال بتبقى عملة البلد اللي بقى "من". وده نفس السلوك الحالي.</li>
+        <li><b>لو اخترت نفس البلد في الناحيتين</b>: البلدين بيتبدلوا لوحدهم، حسب <span class="num">BR-06</span>.</li>
+        <li><b>عملة المصاريف</b>: segmented فيه تلات اختيارات: عملة "إلى"، وعملة "من"، و<span class="num">USD</span>. والترتيب بيمشي مع اتجاه القراءة.</li>
+        <li><b>سطر الشرح</b>: بيتغير حسب الحالة. لو الحالة دفع، بيقول "هتدفع كام". ولو الحالة استلام، بيقول "هيوصل كام". والنص الكامل في جدول النصوص.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- S5 -->
+<section id="s5">
+  <h2>الخطوة 2: المصاريف الشهرية <span class="chip req">BR-05</span></h2>
+  <div class="grid g2">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between"><h3>المصاريف الشهرية</h3><span class="small muted">بندين</span></div>
+      <div style="display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)"><span style="flex:1">مصاريف المدرسة</span><span class="num" style="font-weight:600">50,000 EGP</span><span class="ib" style="width:36px;min-width:36px;height:36px;color:var(--danger)" aria-label="احذف مصاريف المدرسة">✕</span></div>
+      <div style="display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)"><span style="flex:1">الإيجار</span><span class="num" style="font-weight:600">30,000 EGP</span><span class="ib" style="width:36px;min-width:36px;height:36px;color:var(--danger)" aria-label="احذف الإيجار">✕</span></div>
+      <div style="display:flex;gap:6px;margin-top:10px"><div class="rin" style="flex:1;direction:rtl"><b style="color:var(--ph);font-weight:400">اسم المصروف</b></div><div class="rin bad" style="flex:.7;direction:rtl"><b style="color:var(--ph);font-weight:400">المبلغ</b></div><span class="ib" style="background:var(--brand);color:#fff;border-color:var(--brand);padding:0 12px">+ أضف</span></div>
+      <p class="msg" style="margin-top:4px">⚠ المبلغ لازم يكون أكبر من صفر</p>
+      <div style="display:flex;justify-content:space-between;margin-top:10px;font-weight:700"><span>الإجمالي</span><span class="num">80,000 EGP</span></div>
+    </div>
+    <div class="card small">
+      <ul class="clean">
+        <li><b>القسم مفتوح على طول</b>، مش مقفول زي النسخة الحالية، عشان المستخدم يشوف الإجمالي جاي منين.</li>
+        <li><b>كل بند</b>: اسم ومبلغ بيتعدّلوا في مكانهم، وبعد المبلغ عملة الإدخال. وزرار الحذف ليه <span class="num">aria-label</span> فيه اسم البند.</li>
+        <li><b>إضافة بند</b>: بالزرار أو بـ <span class="num">Enter</span>. ولو فيه غلط، الخانة الغلط بيبقى ليها حدود حمرا ورسالة تحتها، حسب <span class="num">BR-05</span>.</li>
+        <li><b>العدد</b>: بيتكتب بالعربي الصح، يعني "مفيش بنود"، و"بند واحد"، و"بندين"، و"<span class="num">3</span> بنود"، و"<span class="num">11</span> بند".</li>
+        <li><b>أسامي المصاريف</b>: ما بتتترجمش، حسب <span class="num">REQ-01 AC4</span>.</li>
+        <li><b>القائمة فاضية</b>: بيظهر سطر "لسه ما ضفتش مصاريف"، وخانة الإضافة بتفضل ظاهرة.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- S6 -->
+<section id="s6">
+  <h2>الخطوة 3: أسعار النهارده <span class="chip req">REQ-03</span><span class="chip req">REQ-04</span><span class="chip req">REQ-07</span><span class="chip req">REQ-08</span><span class="chip req">REQ-09</span><span class="chip asm">Q-04</span><span class="chip asm">Q-07</span><span class="chip asm">Q-08</span></h2>
+  <p class="sub">القسم فيه كارتين، كارت لكل بنك. وكل كارت فيه علم الدولة كصورة، واسم البنك اللي بيتعدّل، والأسعار بتاعته.</p>
+  <div class="grid g2">
+    <div class="card" style="display:flex;flex-direction:column;gap:12px">
+      <div><h3>أسعار النهارده</h3><p class="small muted">اكتب الأسعار من بنكك</p></div>
+      <div style="border:1px solid var(--line);border-radius:14px;padding:12px">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+          <span class="ib" style="padding:0 8px;gap:4px;display:flex" aria-label="دولة بنك الإرسال: السعودية" title="السعودية"><svg width="28" height="20" viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="3" fill="#006C35"/><path d="M7 9 q1.5 -3 3 0 t3 0 t3 0 t3 0 t3 0" fill="none" stroke="#fff" stroke-width="1.1"/><path d="M8 14 H19 M19 14 l1.5 -1" stroke="#fff" stroke-width="1" fill="none" stroke-linecap="round"/></svg><span style="font-size:11px">▾</span></span>
+          <b style="flex:1">الراجحي</b>
+          <span class="ib" style="width:36px;min-width:36px;height:36px" aria-label="عدّل اسم البنك">✎</span>
+        </div>
+        <p class="small muted" style="margin-bottom:6px">بنك الإرسال</p>
+        <div class="field" style="margin-bottom:10px"><label>تحويل مباشر</label><div class="rin"><span>1 SAR =</span><b>13.00</b><span>EGP</span></div></div>
+        <div class="field"><label>بيبيعلك الدولار بـ</label><div class="rin bad"><span>1 USD =</span><b>0</b><span>SAR</span></div><p class="msg">⚠ السعر لازم يكون أكبر من صفر</p></div>
+      </div>
+      <div style="border:1px solid var(--line);border-radius:14px;padding:12px">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+          <span class="ib" style="padding:0 8px;gap:4px;display:flex" aria-label="دولة بنك الاستلام: مصر" title="مصر"><svg width="28" height="20" viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="3" fill="#fff" stroke="#E4E2DB"/><rect width="28" height="6.7" rx="3" fill="#CE1126"/><rect y="13.3" width="28" height="6.7" rx="3" fill="#000"/><circle cx="14" cy="10" r="1.8" fill="#C09300"/></svg><span style="font-size:11px">▾</span></span>
+          <div style="flex:1;display:flex;gap:6px"><div class="rin" style="flex:1;direction:rtl;border:2px solid var(--brand)"><b style="font-weight:500">البنك الأهلي</b></div><span class="ib" style="background:var(--brand);color:#fff;border-color:var(--brand);padding:0 10px">حفظ</span><span class="ib" style="padding:0 10px">إلغاء</span></div>
+        </div>
+        <p class="small muted" style="margin-bottom:6px">بنك الاستلام · وضع تعديل الاسم</p>
+        <div class="field"><label>بيشتري منك الدولار بـ</label><div class="rin"><span>1 USD =</span><b>50.00</b><span>EGP</span></div></div>
+      </div>
+      <p class="upd" style="margin-top:0">آخر تحديث للأسعار: <span class="num">18</span> ديسمبر <span class="num">2026</span>، <span class="num">8:15</span> م</p>
+      <p class="small muted">الأعلام هنا رسم مبسّط للـ mockup بس. والأعلام النهائية رسمتها <span class="num">SVG</span> في <span class="num">assets/flags</span>، وبتتحط في التطبيق في <span class="num">src/assets/flags</span> وتتعرض كـ <span class="num">&lt;img&gt;</span>، من غير أي package.</p>
+    </div>
+    <div class="card small">
+      <ul class="clean">
+        <li><b>كارتين</b>: كارت لبنك الإرسال فيه السعر المباشر وسعر بيع الدولار، وكارت لبنك الاستلام فيه سعر شراء الدولار. على الموبايل وعلى الديسكتوب الكارتين تحت بعض جوه عمود الأسعار، وعلى التابلت بالطول كمان تحت بعض.</li>
+        <li><b>العلم</b>، حسب <span class="num">REQ-07</span>: صورة علم <span class="num">28×20px</span>، بزوايا <span class="num">3px</span> وحدود رفيعة، بدل اسم الدولة. ومفيش emoji. والعلم ليه <span class="num">alt</span> و<span class="num">aria-label</span> فيهم اسم الدولة، وبيظهر اسم الدولة في tooltip مع الـ hover أو الضغط الطويل <span class="num">500ms</span>.</li>
+        <li><b>تغيير الدولة</b>، حسب <span class="num">REQ-08</span>: العلم نفسه زرار بيفتح قايمة البلاد الخمسة، كل بلد بعلمه واسمه. على الموبايل القايمة bottom sheet. ولما الدولة تتغير، العلم واسم البنك والعملة في كل الخانات والنتايج بيتغيروا على طول.</li>
+        <li><b>تعديل اسم البنك</b>، حسب <span class="num">REQ-08 AC1</span>: زرار ✎ بيحوّل الاسم لخانة، ومعاها زرارين "حفظ" و"إلغاء". <span class="num">Enter</span> بيحفظ و<span class="num">Esc</span> بيلغي. ولو الاسم فاضي، زرار الحفظ بيتقفل وتظهر رسالة "اكتب اسم البنك".</li>
+        <li><b>اسم البنك لكل دولة</b>، حسب <span class="num">AC2</span>: الاسم بيتحفظ لكل دولة لوحدها. وأول مرة بيظهر الاسم الافتراضي من <span class="num">COUNTRY_CONFIG</span>.</li>
+        <li><b>العملات في الخانات</b>، حسب <span class="num">AC3</span> و<span class="num">AC4</span>: الخانات بتاخد عملات البلدين المختارين والدولار، ومفيش أي عملة مكتوبة ثابتة. والشكل <span class="num">1 X = [رقم] Y</span>، وده بيوري الاتجاه زي مثال الـ BA <span class="num">AED → EGP</span>.</li>
+        <li><b>السعر الغلط</b>، حسب <span class="num">REQ-03</span>: حدود حمرا <span class="num">2px</span>، وتحت الخانة رسالة الـ BA، ومعاها <span class="num">aria-invalid</span> و<span class="num">aria-describedby</span>. وأول ما السعر يتصلّح، الرسالة بتختفي والنتيجة بترجع.</li>
+        <li><b>آخر تحديث</b>، حسب <span class="num">REQ-04</span>: سطر تحت الكارتين. ولو الأسعار لسه افتراضية، بيظهر "أسعار افتراضية، لسه ما اتحدّثتش".</li>
+        <li><b>الحفظ</b>، حسب <span class="num">REQ-09</span>: البلاد، وأسامي البنوك، وعملة المصاريف، والمصاريف، والأسعار، وتاريخ التحديث، كلهم بيرجعوا زي ما المستخدم سابهم.</li>
+      </ul>
+      <div class="asm-box" style="margin-top:10px"><b>قرارات أكدها الـ Boss:</b>
+        <ul class="clean">
+          <li><span class="num">Q-04</span>: تاريخ التحديث هو آخر مرة المستخدم عدّل فيها أي سعر.</li>
+          <li><span class="num">Q-07</span>: دولة الكارت هي نفسها اختيار "من" و"إلى" اللي فوق. يعني تغيير الدولة في الكارت بيغيّرها فوق، والعكس.</li>
+          <li><span class="num">Q-08</span>: الأسعار بتتحفظ لكل مسار تحويل لوحده. والمسار الجديد بيبدأ بخانات فاضية، ومعاها رسالة <span class="num">REQ-03</span>، وكارت النتيجة بيبقى في الحالة د.</li>
+        </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- S7 -->
+<section id="s7">
+  <h2>الخطوة 4: المقارنة <span class="chip req">BR-02</span><span class="chip req">BR-03</span><span class="chip req">BR-04</span></h2>
+  <div class="grid g2">
+    <div class="card">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="route best"><span class="tag">الأوفر</span><div class="n">عن طريق الدولار</div><div class="v num">6,000.00 SAR</div><div class="how">إزاي اتحسبت؟ <span class="num">80,000 EGP ÷ 50.00 × 3.75 = 6,000.00 SAR</span></div></div>
+        <div class="route"><div class="n">مباشر</div><div class="v num">6,153.85 SAR</div><div class="how">إزاي اتحسبت؟ <span class="num">80,000 EGP ÷ 13.00 = 6,153.85 SAR</span></div></div>
+        <div class="route"><div class="n">مباشر</div><div class="v">—</div><div class="how" style="color:var(--danger)">محتاج سعر صحيح</div></div>
+      </div>
+    </div>
+    <div class="card small">
+      <ul class="clean">
+        <li><b>كارتين</b>: "مباشر" و"عن طريق الدولار"، بدل <span class="num">Path A</span> و<span class="num">Path B</span>. الكارتين تحت بعض في كل المقاسات، والأوفر الأول، عشان الأرقام الكبيرة تبان كاملة في عمود النتيجة.</li>
+        <li><b>الكارت الأوفر</b>: حدوده خضرا <span class="num">2px</span>، وخلفيته الأخضر الفاتح، وعليه شارة "الأوفر" دهبي. والشارة دي بتظهر بس لو فيه طريق أوفر فعلاً، حسب <span class="num">BR-04</span>.</li>
+        <li><b>"إزاي اتحسبت؟"</b>: سطر بيوري المعادلة بالأرقام الفعلية والسعر زي ما المستخدم كتبه. لو الحساب بيقسم على السعر، بنعرض <span class="num">÷</span> بدل ما نعرض الضرب في مقلوب السعر. ده عرض بس، والحساب نفسه زي <span class="num">BR-02</span> و<span class="num">BR-03</span> من غير تغيير.</li>
+        <li><b>السعر الغلط</b>: الكارت اللي بيستخدم سعر غلط بيعرض "—" ورسالة "محتاج سعر صحيح"، وعمره ما يعرض <span class="num">Infinity</span> أو <span class="num">NaN</span> أو <span class="num">0</span>، حسب <span class="num">REQ-03 AC2</span>.</li>
+        <li><b>بانر التوفير القديم</b>: اتشال، لأن التوفير بقى في كارت النتيجة فوق.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- S8 -->
+<section id="s8">
+  <h2>الخطوة 5: التفاصيل لكل مصروف</h2>
+  <div class="grid g2">
+    <div class="card">
+      <div class="seg" style="margin-bottom:8px"><span class="on">عن طريق الدولار ★</span><span>مباشر</span></div>
+      <table class="t" style="border:0"><thead><tr><th style="background:#fff;color:var(--ink-2)">المصروف</th><th style="background:#fff;color:var(--ink-2)"><span class="num">EGP</span></th><th style="background:#fff;color:var(--ink-2)"><span class="num">SAR</span></th></tr></thead>
+      <tbody><tr><td>مصاريف المدرسة</td><td><span class="num">50,000</span></td><td><span class="num">3,750.00</span></td></tr><tr><td>الإيجار</td><td><span class="num">30,000</span></td><td><span class="num">2,250.00</span></td></tr><tr><td><b>الإجمالي</b></td><td><b class="num">80,000</b></td><td><b class="num">6,000.00</b></td></tr></tbody></table>
+    </div>
+    <div class="card small">
+      <ul class="clean">
+        <li><b>القسم</b>: بيتفتح ويتقفل بزرار حقيقي عليه <span class="num">aria-expanded</span>. وبيفتكر حالته زي النسخة الحالية.</li>
+        <li><b>اختيار الطريق</b>: segmented فيه الطريقين، وعلامة ★ على الطريق الأوفر. واختيار المستخدم بيتحفظ زي ما هو حالياً.</li>
+        <li><b>الأعمدة</b>: المصروف، وعملة الإدخال، وعملة النتيجة. والأرقام بتتصف على ناحية النهاية، وبعرض ثابت.</li>
+        <li><b>لو فيه سعر غلط</b>: عمود النتيجة كله بيعرض "—".</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- S9 -->
+<section id="s9">
+  <h2>مشاركة النتيجة كصورة <span class="chip req">REQ-06</span><span class="chip asm">Q-06</span></h2>
+  <div class="grid g2">
+    <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start">
+      <div class="share" dir="rtl">
+        <div class="b"><svg aria-hidden="true"><use href="#logo"/></svg>أرجح</div>
+        <div class="sl">قبل ما تحوّل، اعرف الأرجح</div>
+        <div>السعودية ← مصر · إجمالي المصاريف <span class="num">80,000 EGP</span></div>
+        <div class="v"><div>الأوفر: عن طريق الدولار · هتدفع</div><div class="a num">6,000.00 SAR</div><span class="p">هتوفّر <span class="num">153.85 SAR · 2.5%</span></span></div>
+        <div class="rr"><div class="best">عن طريق الدولار<br><b class="num">6,000.00 SAR</b></div><div>مباشر<br><b class="num">6,153.85 SAR</b></div></div>
+        <div>الأسعار: <span class="num">1 SAR = 13.00 EGP</span> · <span class="num">1 USD = 3.75 SAR</span> · <span class="num">1 USD = 50.00 EGP</span></div>
+        <div class="ft">آخر تحديث للأسعار: <span class="num">18</span> ديسمبر <span class="num">2026</span>، <span class="num">8:15</span> م</div>
+      </div>
+    </div>
+    <div class="card small">
+      <ul class="clean">
+        <li><b>الزرار</b>: "شارك النتيجة" جوه كارت النتيجة. ولو فيه أي سعر غلط بيبقى مقفول، وجنبه شرح "صحّح الأسعار الأول"، حسب <span class="num">AC4</span>.</li>
+        <li><b>الصورة</b>: <span class="num">PNG</span> بمقاس <span class="num">1080×1350px</span> بنسبة <span class="num">4:5</span>، وده مقاس مناسب لواتساب والستوري. وفيها كل المحتوى اللي في <span class="num">AC1</span>: اللوجو، والشعار، والبلدين، والإجمالي، والطريقين، والطريق الأوفر، والتوفير ونسبته، والأسعار، وتاريخ التحديث.</li>
+        <li><b>اللغة والثيم</b>: الصورة بتطلع بنفس لغة الواجهة ونفس الثيم، فاتح أو ليلي، حسب <span class="num">AC2</span>.</li>
+        <li><b>المشاركة</b>: لو الجهاز بيدعم المشاركة، بتفتح قايمة المشاركة بتاعته. ولو لأ، الصورة بتنزل باسم <span class="num">arjah-result-2026-12-18.png</span>، حسب <span class="num">AC3</span>.</li>
+        <li><b>أسامي المصاريف</b>: مش موجودة في الصورة، والصورة فيها الإجمالي بس.</li>
+      </ul>
+      <div class="asm-box" style="margin-top:10px"><b>قرار <span class="num">Q-06</span>، وأكده الـ Boss:</b> أسامي المصاريف ما بتظهرش في الصورة، عشان الخصوصية.</div>
+    </div>
+  </div>
+</section>
+
+<!-- S10 -->
+<section id="s10">
+  <h2>اللغة والأرقام <span class="chip req">REQ-01</span><span class="chip req">REQ-02</span></h2>
+  <div class="grid g2">
+    <div class="card small"><h3>اللغتين</h3><ul class="clean">
+      <li>أول زيارة الواجهة بتبقى عربي، من اليمين للشمال، و<span class="num">&lt;html lang="ar" dir="rtl"&gt;</span>.</li>
+      <li>زرار <span class="num">EN</span> بيقلب كل النصوص والاتجاه على طول، من غير reload ومن غير ما أي بيانات تضيع. واللغة اللي اختارها المستخدم بتتحفظ للزيارة الجاية.</li>
+      <li>كل المسافات والمحاذاة في الكود تبقى بالاتجاهات المنطقية <span class="num">start</span> و<span class="num">end</span>، مش <span class="num">left</span> و<span class="num">right</span>. يعني مثلاً <span class="num">ms-*</span> و<span class="num">ps-*</span> و<span class="num">text-start</span>.</li>
+      <li><b>حاجات بتتقلب مع الاتجاه</b>: ترتيب الأعمدة، والأسهم، وأيقونة فتح وقفل الأقسام، ومكان الشارة.</li>
+      <li><b>حاجات ما بتتقلبش أبداً</b>: الأرقام، وأكواد العملات، والمعادلات، وخانات <span class="num">1 X =</span>، واللوجو، وعلامة ⇄.</li>
+      <li>أي رقم أو عملة جوه نص عربي بيتعزل بـ <span class="num">&lt;bdi&gt;</span> أو بـ <span class="num">dir="ltr"</span>.</li>
+    </ul></div>
+    <div class="card small"><h3>الأرقام</h3><ul class="clean">
+      <li>أرقام عادية بفاصلة الآلاف في اللغتين، زي <span class="num">80,000</span> و<span class="num">6,153.85</span>. وعمرنا ما نستخدم الأرقام الهندية.</li>
+      <li>النتايج برقمين عشريين بالكتير. والمبالغ اللي المستخدم بيكتبها بتتعرض زي ما كتبها.</li>
+      <li>الأرقام كلها بعرض ثابت <span class="num">tabular-nums</span>، عشان تتصف تحت بعض.</li>
+      <li>التاريخ والوقت: بالعربي "<span class="num">18</span> ديسمبر <span class="num">2026</span>، <span class="num">8:15</span> م"، وبالإنجليزي "<span class="num">18 Dec 2026, 8:15 PM</span>".</li>
+    </ul>
+    <div class="card" style="margin-top:10px;background:var(--tint);border-color:var(--tint)"><b>تحويل الأرقام</b>، حسب <span class="num">REQ-02 AC3</span>: لو المستخدم كتب أرقام هندية زي <span class="num">١٣</span>، أو أرقام فارسي زي <span class="num">۱۳</span>، بتتحوّل لأرقام عادية لوحدها وهو بيكتب، ومن غير رسالة خطأ. والفاصلة العشرية العربي <span class="num">٫</span> بتبقى <span class="num">.</span>، وفاصلة الآلاف العربي <span class="num">٬</span> بتتشال.</div></div>
+  </div>
+</section>
+
+<!-- S11 -->
+<section id="s11">
+  <h2>الوضع الليلي <span class="chip req">REQ-05</span><span class="chip asm">Q-05</span></h2>
+  <div class="grid g2">
+    <div class="card" style="background:#0E1715;border-color:#2A3A36;color:#E8EFEC">
+      <div style="background:#16221F;border:1px solid #2A3A36;border-radius:22px;padding:16px"><div style="font-size:13px;color:#A9B8B3">الأوفر ليك</div><div style="font-family:var(--fh);font-weight:700;font-size:20px;color:#3CC3A0">عن طريق الدولار</div><div style="font-size:13px;color:#A9B8B3">هتدفع</div><div class="num" style="font-family:var(--fh);font-weight:700;font-size:28px">6,000.00 SAR</div><span class="pill">هتوفّر <span class="num">153.85 SAR · 2.5%</span></span></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px"><div style="background:#12342C;border:2px solid #3CC3A0;border-radius:14px;padding:10px"><div style="font-size:13px;color:#A9B8B3">عن طريق الدولار</div><b class="num">6,000.00</b></div><div style="background:#16221F;border:1px solid #2A3A36;border-radius:14px;padding:10px"><div style="font-size:13px;color:#A9B8B3">مباشر</div><b class="num">6,153.85</b></div></div>
+    </div>
+    <div class="card small"><ul class="clean">
+      <li>الألوان كلها من جدول الوضع الليلي في صفحة الهوية <span class="num">v1.0</span>، وكل النصوص بتعدّي <span class="num">WCAG AA</span>.</li>
+      <li>في الوضع الليلي، كارت النتيجة بيبقى بخلفية الكارت العادية، واسم الطريق بالأخضر الفاتح <span class="num">#3CC3A0</span>، والشارة الدهبي زي ما هي.</li>
+      <li>الزرار بيقلب كل الشاشة على طول، واختيار المستخدم بيتحفظ.</li>
+    </ul>
+    <div class="asm-box" style="margin-top:10px"><b>قرار <span class="num">Q-05</span>، وأكده الـ Boss:</b> أول زيارة الثيم بيمشي على ثيم الجهاز، يعني <span class="num">prefers-color-scheme</span>. وبعد كده بيمشي على اختيار المستخدم.</div></div>
+  </div>
+</section>
+
+<!-- S12 -->
+<section id="s12">
+  <h2>الوصول والاستخدام</h2>
+  <div class="grid g3">
+    <div class="card small"><h3>اللمس والكيبورد</h3><ul class="clean"><li>أي حاجة بتتضغط مساحتها <span class="num">44×44px</span> على الأقل.</li><li>كل حاجة بتتوصل بالكيبورد، وبنفس ترتيب الشاشة.</li><li>الـ focus ring حدود خضرا <span class="num">2px</span>، وبعدها مسافة <span class="num">2px</span>.</li></ul></div>
+    <div class="card small"><h3>قارئ الشاشة</h3><ul class="clean"><li>كل خانة ليها <span class="num">&lt;label&gt;</span> مربوط بيها.</li><li>كل زرار أيقونة بس ليه <span class="num">aria-label</span>.</li><li>رسايل الأخطاء مربوطة بالخانة بـ <span class="num">aria-describedby</span>.</li><li>كارت النتيجة عليه <span class="num">aria-live="polite"</span>.</li></ul></div>
+    <div class="card small"><h3>التباين والحركة</h3><ul class="clean"><li>كل النصوص بتعدّي <span class="num">AA</span>، والأرقام موجودة في صفحة الهوية.</li><li>الدهبي خلفية بس.</li><li>لو المستخدم مفعّل <span class="num">prefers-reduced-motion</span>، الحركة بتتشال.</li></ul></div>
+  </div>
+</section>
+
+<!-- S13 -->
+<section id="s13">
+  <h2>جدول النصوص</h2>
+  <p class="sub">كل نص بيظهر في الشاشة باللغتين. والنصوص اللي عليها علامة BA جاية من الـ BA زي ما هي.</p>
+  <div class="scroll">
+  <table class="t">
+    <thead><tr><th>المكان</th><th>عربي</th><th>English</th></tr></thead>
+    <tbody>
+      <tr><td>زرار اللغة</td><td>EN · aria: التحويل للإنجليزي</td><td class="en">ع · aria: Switch to Arabic</td></tr>
+      <tr><td>زرار الثيم</td><td>aria: الوضع الليلي / الوضع الفاتح</td><td class="en">aria: Dark mode / Light mode</td></tr>
+      <tr><td>عنوان كارت النتيجة</td><td>الأوفر ليك</td><td class="en">Cheaper for you</td></tr>
+      <tr><td>الطريقين</td><td>مباشر · عن طريق الدولار</td><td class="en">Direct · Via USD</td></tr>
+      <tr><td>الدفع</td><td>هتدفع · هتوفّر {x} {cur} · {p}%</td><td class="en">You pay · You save {x} {cur} · {p}%</td></tr>
+      <tr><td>الاستلام</td><td>هيوصل · هيوصل زيادة {x} {cur} · {p}%</td><td class="en">You receive · {x} {cur} more · {p}%</td></tr>
+      <tr><td>متساويين</td><td>الطريقين نفس التكلفة</td><td class="en">Both routes cost the same</td></tr>
+      <tr><td>سعر غلط في كارت النتيجة</td><td>صحّح الأسعار عشان نحسب</td><td class="en">Fix the rates to calculate</td></tr>
+      <tr><td>مفيش مصاريف</td><td>أضف مصروف عشان نحسبلك</td><td class="en">Add an expense to calculate</td></tr>
+      <tr><td>زرار المشاركة</td><td>شارك النتيجة · مقفول: صحّح الأسعار الأول</td><td class="en">Share result · disabled: Fix the rates first</td></tr>
+      <tr><td>المشاركة مقفولة · مفيش مصاريف</td><td>أضف مصروف الأول</td><td class="en">Add an expense first</td></tr>
+      <tr><td>المشاركة مقفولة · BR-05a</td><td>صحّح المصاريف الأول</td><td class="en">Fix the expenses first</td></tr>
+      <tr><td>المشاركة فشلت</td><td>ما قدرناش نعمل الصورة، جرّب تاني</td><td class="en">Couldn&#39;t create the image, try again</td></tr>
+      <tr><td>الخطوة 1</td><td>التحويل · من · إلى · aria: بدّل الاتجاه</td><td class="en">Transfer · From · To · aria: Swap direction</td></tr>
+      <tr><td>البلاد</td><td>مصر · السعودية · الإمارات · الكويت · الأردن</td><td class="en">Egypt · Saudi Arabia · UAE · Kuwait · Jordan</td></tr>
+      <tr><td>عملة المصاريف</td><td>مصاريفك مكتوبة بعملة</td><td class="en">Your expenses are in</td></tr>
+      <tr><td>شرح الدفع</td><td>هنحسبلك هتدفع كام {from} عشان تغطيها.</td><td class="en">We'll work out how much {from} you'll pay to cover them.</td></tr>
+      <tr><td>شرح الاستلام</td><td>هنحسبلك هيوصل كام {to}.</td><td class="en">We'll work out how much {to} will arrive.</td></tr>
+      <tr><td>الخطوة 2</td><td>المصاريف الشهرية · الإجمالي · لسه ما ضفتش مصاريف</td><td class="en">Monthly expenses · Total · No expenses yet</td></tr>
+      <tr><td>إضافة مصروف</td><td>اسم المصروف · المبلغ · أضف · aria: احذف {name}</td><td class="en">Expense name · Amount · Add · aria: Delete {name}</td></tr>
+      <tr><td>أخطاء المصروف</td><td>اكتب اسم المصروف · المبلغ لازم يكون أكبر من صفر</td><td class="en">Enter an expense name · Amount must be greater than zero</td></tr>
+      <tr><td>الخطوة 3</td><td>أسعار النهارده · اكتب الأسعار من بنكك</td><td class="en">Today's rates · Enter the rates from your bank</td></tr>
+      <tr><td>كروت البنوك</td><td>بنك الإرسال · بنك الاستلام</td><td class="en">Sending bank · Receiving bank</td></tr>
+      <tr><td>أسماء الأسعار</td><td>تحويل مباشر · بيبيعلك الدولار بـ · بيشتري منك الدولار بـ</td><td class="en">Direct transfer · Sells you USD at · Buys your USD at</td></tr>
+      <tr><td>العلم والدولة</td><td>aria: دولة بنك الإرسال: {country} · اختار الدولة</td><td class="en">aria: Sending bank country: {country} · Choose country</td></tr>
+      <tr><td>اسم البنك</td><td>aria: عدّل اسم البنك · حفظ · إلغاء · اكتب اسم البنك</td><td class="en">aria: Edit bank name · Save · Cancel · Enter a bank name</td></tr>
+      <tr><td>خطأ السعر · BA</td><td>السعر لازم يكون أكبر من صفر</td><td class="en">Rate must be greater than zero</td></tr>
+      <tr><td>آخر تحديث · BA</td><td>آخر تحديث للأسعار: {date}، {time}</td><td class="en">Rates last updated: {date}, {time}</td></tr>
+      <tr><td>تاريخ مش معروف · REQ-04 AC5</td><td>آخر تحديث للأسعار: مش معروف</td><td class="en">Rates last updated: unknown</td></tr>
+      <tr><td>أسعار افتراضية · BA</td><td>أسعار افتراضية، لسه ما اتحدّثتش</td><td class="en">Default rates — not updated yet</td></tr>
+      <tr><td>الخطوة 4</td><td>المقارنة · الأوفر · إزاي اتحسبت؟ · محتاج سعر صحيح</td><td class="en">Comparison · Best · How is it calculated? · Needs a valid rate</td></tr>
+      <tr><td>الخطوة 5</td><td>التفاصيل لكل مصروف · المصروف · الإجمالي</td><td class="en">Breakdown per expense · Expense · Total</td></tr>
+      <tr><td>العدد</td><td>مفيش بنود · بند واحد · بندين · {n} بنود · {n} بند</td><td class="en">No items · 1 item · {n} items</td></tr>
+      <tr><td>صورة المشاركة</td><td>إجمالي المصاريف · الأوفر: {path} · {action} · الأسعار</td><td class="en">Total expenses · Best: {path} · {action} · Rates</td></tr>
+      <tr><td>الفوتر</td><td>جميع الحقوق محفوظة · <span class="num">© 2026 Wafiq M. Abdulrahman</span></td><td class="en">© 2026 Wafiq M. Abdulrahman. All rights reserved.</td></tr>
+      <tr><td>الفوتر: رقم الإصدار، سطر لوحده تحت الحقوق، بنفس الستايل الخافت</td><td>الإصدار <span class="num">1.0.0</span></td><td class="en">Version 1.0.0</td></tr>
+      <tr><td>اسم التطبيق: الشريط العلوي، والـ title، وصورة المشاركة</td><td>أرجح</td><td class="en">Arjah</td></tr>
+      <tr><td>الشعار: الشريط العلوي، وصورة المشاركة</td><td>قبل ما تحوّل، اعرف الأرجح</td><td class="en">Know the cheaper route before you convert.</td></tr>
+      <tr><td>عنوان الصفحة في المتصفح</td><td colspan="2" class="en">Arjah أرجح</td></tr>
+      <tr><td>مصاريف أول تشغيل · REQ-12</td><td>مصاريف المدرسة <span class="num">50,000 EGP</span> · الإيجار <span class="num">30,000 EGP</span></td><td class="en">— (الأسامي بالعربي بس، وما بتتترجمش)</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="small muted" style="margin-top:8px">النص العربي لـ "أسعار افتراضية" أكده الـ BA في <span class="num">REQ-04 AC3</span>. و"{n} بنود" بتتقال من <span class="num">3</span> لحد <span class="num">10</span>، و"{n} بند" من <span class="num">11</span> وأكتر.</p>
+</section>
+
+<!-- S14 -->
+<section id="s14">
+  <h2>معايير القبول</h2>
+  <p class="sub">معايير الـ BA مكتوبة هنا زي ما هي، ومعاها التفصيلة بتاعة التصميم. وبعدها معايير خاصة بالشكل، علشان الـ Tester يختبرها.</p>
+  <div class="scroll">
+  <table class="t">
+    <thead><tr><th>الرقم</th><th>المعيار، وده من الـ BA</th><th>تفصيلة التصميم</th></tr></thead>
+    <tbody>
+      <tr><td><span class="num">REQ-01 AC1</span></td><td>أول زيارة الواجهة تبقى عربي ومن اليمين للشمال</td><td>الشريط العلوي فيه زرار <span class="num">EN</span></td></tr>
+      <tr><td><span class="num">REQ-01 AC2</span></td><td>زرار <span class="num">EN</span> بيقلب كل النصوص للإنجليزي والاتجاه لليمين، من غير reload ومن غير ما بيانات تضيع</td><td>كل النصوص من جدول النصوص، والزرار بيبقى <span class="num">ع</span></td></tr>
+      <tr><td><span class="num">REQ-01 AC3</span></td><td>اللغة بتتحفظ للزيارة الجاية</td><td>—</td></tr>
+      <tr><td><span class="num">REQ-01 AC4</span></td><td>أكواد العملات وأسامي المصاريف ما بتتترجمش</td><td>الأكواد بتتعزل من الشمال لليمين</td></tr>
+      <tr><td><span class="num">REQ-02 AC1</span></td><td>في العربي، <span class="num">80000</span> بتظهر <span class="num">80,000</span>، و<span class="num">6153.846</span> بتظهر <span class="num">6,153.85</span></td><td>بخط ثابت العرض</td></tr>
+      <tr><td><span class="num">REQ-02 AC2</span></td><td>النتايج برقمين عشريين بالكتير، والخانات بتقبل الأرقام العادية</td><td>الكيبورد <span class="num">inputmode="decimal"</span></td></tr>
+      <tr><td><span class="num">REQ-02 AC3</span></td><td>الأرقام الهندية والفارسي بتتحوّل لأرقام عادية وهو بيكتب، من غير رسالة خطأ. والفاصلة <span class="num">٫</span> بتبقى <span class="num">.</span>، و<span class="num">٬</span> بتتشال</td><td>—</td></tr>
+      <tr><td><span class="num">REQ-03 AC1</span></td><td>لو السعر صفر، تظهر رسالة واضحة جنب الخانة</td><td>حدود حمرا <span class="num">2px</span>، والرسالة تحت الخانة بنص الـ BA</td></tr>
+      <tr><td><span class="num">REQ-03 AC2</span></td><td>الطريق اللي سعره غلط بيعرض "—"، وما فيش شارة ولا بانر توفير</td><td>كارت النتيجة في الحالة د</td></tr>
+      <tr><td><span class="num">REQ-03 AC3</span></td><td>لما السعر يتصلّح، الرسالة بتختفي والنتيجة بترجع على طول</td><td>—</td></tr>
+      <tr><td><span class="num">REQ-03 AC4</span></td><td>لو مفيش مصاريف، بنعرض "—" بدل <span class="num">0</span>، ومن غير شارة ولا توفير</td><td>كارت النتيجة في الحالة هـ</td></tr>
+      <tr><td><span class="num">REQ-04 AC1</span></td><td>أي تعديل في سعر بيسجّل التاريخ والوقت، وبيظهروا تحت الأسعار</td><td>سطر <span class="num">13px</span> تحت آخر سعر، فوقه خط منقط</td></tr>
+      <tr><td><span class="num">REQ-04 AC2</span></td><td>التاريخ بيفضل بعد الـ reload</td><td>—</td></tr>
+      <tr><td><span class="num">REQ-04 AC3</span></td><td>لو الأسعار افتراضية، بيظهر "أسعار افتراضية، لسه ما اتحدّثتش"</td><td>نفس مكان سطر التاريخ</td></tr>
+      <tr><td><span class="num">REQ-05 AC1</span></td><td>الزرار بيقلب كل الشاشات، والنص مقروء في الوضعين</td><td>ألوان الوضع الليلي من صفحة الهوية <span class="num">v1.0</span></td></tr>
+      <tr><td><span class="num">REQ-05 AC2</span></td><td>اختيار الثيم بيتحفظ</td><td>—</td></tr>
+      <tr><td><span class="num">REQ-06 AC1</span></td><td>الصورة فيها اللوجو، والشعار، والبلدين، والإجمالي، والطريقين، والأوفر، والتوفير ونسبته، والأسعار، وتاريخ التحديث</td><td>مقاس <span class="num">1080×1350</span>، والترتيب زي الصورة في قسم المشاركة</td></tr>
+      <tr><td><span class="num">REQ-06 AC2</span></td><td>الصورة بلغة الواجهة وبثيمها</td><td>—</td></tr>
+      <tr><td><span class="num">REQ-06 AC3</span></td><td>لو الجهاز بيدعم المشاركة، بتفتح قايمة المشاركة. ولو لأ، الصورة بتنزل <span class="num">PNG</span></td><td>اسم الملف <span class="num">arjah-result-YYYY-MM-DD.png</span></td></tr>
+      <tr><td><span class="num">REQ-06 AC4</span></td><td>المشاركة مقفولة لو فيه سعر غلط</td><td>الزرار شفافيته <span class="num">45%</span>، وجنبه شرح</td></tr>
+      <tr><td><span class="num">REQ-06 AC5</span></td><td>المشاركة مقفولة لو مفيش مصاريف</td><td>نفس شكل الزرار المقفول</td></tr>
+      <tr><td><span class="num">REQ-07 AC1</span></td><td>كل كارت أسعار فيه العلم واسم البنك، ومن غير اسم الدولة كنص</td><td>العلم <span class="num">28×20px</span> في أول سطر الكارت</td></tr>
+      <tr><td><span class="num">REQ-07 AC2</span></td><td>العلم بيظهر صورة حقيقية حتى على Windows، مش emoji</td><td>ملفات <span class="num">SVG</span> محلية في <span class="num">src/assets/flags</span> بتتعرض كـ <span class="num">&lt;img&gt;</span> بمقاس <span class="num">28×20</span>، من غير package ولا CDN ولا طلبات برا، حسب <span class="num">REQ-07 AC2a</span></td></tr>
+      <tr><td><span class="num">REQ-07 AC3</span></td><td>الـ hover والضغط الطويل وقارئ الشاشة بيدّوا اسم الدولة</td><td>tooltip بعد <span class="num">500ms</span>، ومعاه <span class="num">alt</span> و<span class="num">aria-label</span></td></tr>
+      <tr><td><span class="num">REQ-08 AC1</span></td><td>زرار ✎ بيحوّل الاسم لخانة، ومعاها حفظ وإلغاء. الاسم الفاضي مرفوض، والاسم المحفوظ بيفضل بعد الـ reload</td><td>زرار الحفظ مقفول لو الاسم فاضي، و<span class="num">Enter</span> و<span class="num">Esc</span> شغالين</td></tr>
+      <tr><td><span class="num">REQ-08 AC2</span></td><td>اسم البنك بيتحفظ لكل دولة لوحدها</td><td>—</td></tr>
+      <tr><td><span class="num">REQ-08 AC3</span></td><td>تغيير الدولة بيغيّر العلم، والعملة في كل الخانات، والنتايج على طول</td><td>العلم زرار بيفتح قايمة البلاد</td></tr>
+      <tr><td><span class="num">REQ-08 AC4</span></td><td>أسماء الأسعار عمرها ما تبقى مكتوبة ثابتة بـ SAR أو EGP</td><td>شكل الخانة <span class="num">1 X = [رقم] Y</span></td></tr>
+      <tr><td><span class="num">REQ-08 AC5</span></td><td>الحساب شغال لكل البلاد اللي في <span class="num">COUNTRY_CONFIG</span>، وده محتاج حل <span class="num">GAP-01</span>، والـ Boss أكده في <span class="num">REQ-10</span></td><td>مفيش تغيير في الشكل</td></tr>
+      <tr><td><span class="num">REQ-09 AC1</span></td><td>لما المتصفح يتقفل ويتفتح تاني، البلاد وأسامي البنوك والعملة والمصاريف وآخر أسعار بيفضلوا زي ما هم</td><td>—</td></tr>
+      <tr><td><span class="num">REQ-09 AC2</span></td><td>الأسعار الافتراضية بتظهر بس في أول زيارة أو بعد مسح البيانات</td><td>ومعاها سطر "أسعار افتراضية"</td></tr>
+      <tr><td><span class="num">REQ-09 AC3</span></td><td>حسب <span class="num">Q-08</span>: الأسعار لكل مسار لوحده، والمسار الجديد بيبدأ فاضي ومعاه رسالة <span class="num">REQ-03</span></td><td>كارت النتيجة في الحالة د</td></tr>
+      <tr><td><span class="num">REQ-09 AC4</span></td><td>تاريخ التحديث بيتحفظ مع الأسعار</td><td>—</td></tr>
+      <tr><td><span class="num">UI-01</span></td><td colspan="2">على الموبايل، كارت النتيجة هو أول حاجة تحت الشريط العلوي</td></tr>
+      <tr><td><span class="num">UI-02</span></td><td colspan="2">على الديسكتوب من <span class="num">1024px</span> وأكبر، الشاشة عمودين، وعمود النتيجة ثابت وإنت بتعمل scroll</td></tr>
+      <tr><td><span class="num">UI-03</span></td><td colspan="2">مفيش في الواجهة <span class="num">Path A</span> ولا <span class="num">Path B</span> ولا <span class="num">Maximize</span> ولا <span class="num">Minimize</span></td></tr>
+      <tr><td><span class="num">UI-04</span></td><td colspan="2">مفيش أعلام emoji في أي مكان. والأعلام بتظهر كصور في كروت الأسعار بس</td></tr>
+      <tr><td><span class="num">UI-05</span></td><td colspan="2">الدهبي أو أي لون accent عمره ما يبقى لون نص على خلفية فاتحة</td></tr>
+      <tr><td><span class="num">UI-06</span></td><td colspan="2">أي حاجة بتتضغط مساحتها <span class="num">44×44px</span> على الأقل على أي جهاز باللمس، يعني <span class="num">@media (pointer: coarse)</span>، وده في كل المقاسات حتى التابلت بالعرض. الاستثناء الوحيد: على شاشة <span class="num">1024px</span> وأكبر بالماوس، يعني <span class="num">@media (min-width:1024px) and (pointer: fine)</span>، الخانات والأزرار تنزل لـ <span class="num">38px</span> ارتفاع، وده أكبر من الحد الأدنى في WCAG 2.5.8 اللي هو <span class="num">24px</span>. أزرار العملة والطريق جوه الـ segmented بتمشي على نفس القاعدة.</td></tr>
+      <tr><td><span class="num">UI-07</span></td><td colspan="2">الشاشة كلها بتشتغل بالكيبورد، والـ focus ظاهر</td></tr>
+      <tr><td><span class="num">UI-08</span></td><td colspan="2">مفيش scroll بالعرض في أي مقاس من <span class="num">360px</span> وأكبر</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- S15 -->
+<section id="s15" style="border-bottom:0">
+  <h2>حاجات مفتوحة</h2>
+  <div class="grid g2">
+    <div class="asm-box"><b>قرارات أكدها الـ Boss</b><ul class="clean">
+      <li><span class="num">Q-04</span>: تاريخ التحديث هو آخر مرة المستخدم عدّل فيها سعر.</li>
+      <li><span class="num">Q-05</span>: الوضع الليلي بيبدأ على ثيم الجهاز.</li>
+      <li><span class="num">Q-06</span>: الصورة اللي بتتشارك ما فيهاش أسامي المصاريف.</li>
+      <li><span class="num">Q-07</span>: دولة كارت الأسعار هي نفسها اختيار "من" و"إلى".</li>
+      <li><span class="num">Q-08</span>: الأسعار بتتحفظ لكل مسار تحويل لوحده.</li>
+    </ul></div>
+    <div class="card small" style="background:var(--tint);border-color:var(--tint)"><b>اتقفل ومتسجل</b><ul class="clean">
+      <li>لو مفيش مصاريف: "—" والمشاركة مقفولة. أكده الـ BA في <span class="num">REQ-03 AC4</span> و<span class="num">REQ-06 AC5</span>.</li>
+      <li>الأرقام الهندية والفارسي بتتحوّل لوحدها. أكده الـ BA في <span class="num">REQ-02 AC3</span>.</li>
+      <li>نص "أسعار افتراضية، لسه ما اتحدّثتش". أكده الـ BA في <span class="num">REQ-04 AC3</span>.</li>
+      <li><span class="num">P-07</span>: الـ Boss وافق إن اسم التطبيق يتغير لأوفر مع الـ spec.</li>
+      <li>الـ Boss غيّر الاسم لأرجح يوم <span class="num">2026-12-18</span>، ويدخل في <span class="num">v1.0.0</span>. والشعار العربي بقى "قبل ما تحوّل، اعرف الأرجح"، والإنجليزي زي ما هو. والرمز زي ما هو.</li>
+      <li><span class="num">Q-01</span>: الـ Boss أكد إن البلاد الخمسة لازم تشتغل، وده <span class="num">REQ-10</span>. وكده <span class="num">GAP-01</span> لازم يتحل.</li>
+      <li><b>صور الأعلام</b>: الـ Boss رجع في قرار المكتبة وقال <span class="num">«لا متثبتش ال flag-icons»</span>. الخمس أعلام بقوا ملفات <span class="num">SVG</span> مرسومة، فيها أشكال بس من غير نص ولا خطوط ولا روابط برا، وشعار مصر وكتابة علم السعودية مبسّطين. الملفات في <span class="num">workspace\uiux\assets\flags</span>، وبتتحط في <span class="num">src/assets/flags</span> وتتعرض كـ <span class="num">&lt;img&gt;</span>. والإتاحة بـ <span class="num">alt</span> باسم الدولة، أو <span class="num">alt=""</span> لو الزرار اللي حواليه عليه <span class="num">aria-label</span>. المقاس <span class="num">28×20px</span>، والزوايا <span class="num">3px</span> والحدود الرفيعة بالـ CSS، والعلم ما بيتقلبش في العربي.</li>
+    </ul></div>
+    <div class="note"><b>لسه مفتوح، وبرا الـ spec دي</b><ul class="clean">
+      <li><span class="num">GAP-04</span>: لو التحويل بالعكس، زي مصر للسعودية، فيه مشكلة في الحساب لسه ما اتقررش حلها، وهي <span class="num">P-04</span>.</li>
+      <li><span class="num">GAP-06</span>: المصاريف الافتراضية لسه إنجليزي، وبتتعرض بعملة غلط في أول تشغيل.</li>
+    </ul></div>
+    <div class="card small"><b>حاجات ثابتة</b><ul class="clean"><li>مفيش أي تغيير في المعادلات أو القواعد من <span class="num">BR-01</span> لحد <span class="num">BR-06</span>.</li><li>الفوتر بلغة الواجهة، ونصه في جدول النصوص. الاسم والسنة بيتعزلوا من الشمال لليمين، والسنة هي السنة الحالية.</li><li>الحفظ في <span class="num">localStorage</span> زي ما هو. والحاجات الجديدة اللي بتتحفظ هي اللغة، والثيم، وتاريخ آخر تحديث، وأسامي البنوك لكل دولة، والأسعار لكل مسار حسب <span class="num">Q-08</span>.</li></ul></div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">أرجح · الـ UI spec للشاشة الرئيسية v1.0 · اعتمدها الـ Boss يوم <span class="num">2026-12-18</span> · من الـ UI/UX Designer</div></footer>
+</body>
+</html>

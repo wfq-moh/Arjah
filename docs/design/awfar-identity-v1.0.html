@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>هوية أوفر v1.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0F1F1C;--ink-2:#4A5A56;--paper:#F7F6F2;--surface:#FFFFFF;--line:#E4E2DB;
+  --brand:#0B7A63;--brand-deep:#075443;--tint:#E3F2EC;--accent:#F4B740;--accent-tint:#FDF3DC;--danger:#C0392B;
+  --fh:'Readex Pro','IBM Plex Sans Arabic',system-ui,sans-serif;--fb:'IBM Plex Sans Arabic','Readex Pro',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--fb);line-height:1.65}
+.num{direction:ltr;unicode-bidi:isolate;display:inline-block;font-variant-numeric:tabular-nums}
+h1,h2,h3{font-family:var(--fh);margin:0;line-height:1.3}
+p{margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+.top{background:var(--ink);color:#fff;padding:30px 0 26px}
+.top .row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.top h1{font-size:28px}
+.top p{color:#C9D3D0;margin-top:8px}
+.chip{display:inline-block;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:600}
+.chip.ok{background:var(--brand);color:#fff}
+.chip.soft{background:var(--tint);color:var(--brand-deep)}
+section{padding:36px 0;border-bottom:1px solid var(--line)}
+section h2{font-size:24px;margin-bottom:6px}
+.sub{color:var(--ink-2);margin-bottom:20px;max-width:760px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.g5{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h3{font-size:17px;margin-bottom:6px}
+.muted{color:var(--ink-2)}
+.small{font-size:14px}
+ul.clean{margin:6px 0 0;padding-inline-start:20px}
+ul.clean li{margin:3px 0}
+.stage{border-radius:14px;padding:26px;display:flex;flex-direction:column;gap:20px;align-items:flex-start}
+.stage.light{background:var(--paper);border:1px solid var(--line)}
+.stage.white{background:#fff;border:1px solid var(--line)}
+.stage.dark{background:var(--ink)}
+.lockup{display:flex;align-items:center;gap:14px}
+.lockup svg{width:60px;height:60px;flex:none}
+.lockup .wm{font-family:var(--fh);font-weight:700;font-size:40px;letter-spacing:-.5px;line-height:1}
+.dark .wm{color:#fff}
+.lockup.stack{flex-direction:column;align-items:flex-start;gap:8px}
+.lockup .sl{font-family:var(--fb);font-size:15px;color:var(--ink-2)}
+.dark .sl{color:#C9D3D0}
+.icons{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap}
+.icons figure{margin:0;text-align:center;font-size:12px;color:var(--ink-2)}
+.icons svg{border-radius:22%;box-shadow:0 6px 16px rgba(0,0,0,.16);display:block;margin:0 auto 6px}
+.sw{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.sw .c{height:76px}
+.sw .t{padding:10px 12px;font-size:14px}
+.sw .t b{display:block;font-family:var(--fh);font-size:15px}
+.sw code{color:var(--ink-2);font-size:13px}
+table.t{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+table.t th,table.t td{padding:10px 12px;text-align:start;border-bottom:1px solid var(--line);font-size:15px;vertical-align:top}
+table.t th{background:var(--ink);color:#fff;font-weight:600}
+.dot{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:middle;border:1px solid rgba(0,0,0,.12);margin-inline-end:6px}
+.rule{background:var(--accent-tint);border:1px solid #f0d9a2;border-radius:14px;padding:14px 16px}
+.do{border-top:4px solid var(--brand)}
+.dont{border-top:4px solid var(--danger)}
+footer{padding:26px 0 40px;color:var(--ink-2);font-size:14px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="logo" viewBox="0 0 100 100">
+      <rect width="100" height="100" rx="24" fill="#0B7A63"/>
+      <rect x="22" y="35" width="56" height="11" rx="5.5" fill="#FFFFFF"/>
+      <rect x="33" y="55" width="34" height="11" rx="5.5" fill="#F4B740"/>
+    </symbol>
+    <symbol id="mark" viewBox="0 0 100 100">
+      <rect x="22" y="35" width="56" height="11" rx="5.5" fill="currentColor"/>
+      <rect x="33" y="55" width="34" height="11" rx="5.5" fill="#F4B740"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <div class="row">
+      <svg width="48" height="48" aria-hidden="true"><use href="#logo"/></svg>
+      <h1>هوية أوفر</h1>
+      <span class="chip ok">v1.0 معتمدة من الـ Boss</span>
+    </div>
+    <p>المرجع الرسمي لهوية أوفر. الصفحة دي فيها الحاجات اللي الـ Boss اعتمدها بس، يوم <span class="num">18</span> ديسمبر <span class="num">2026</span>، والبدائل اللي اترفضت اتشالت منها.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section>
+  <h2>المنتج في جملة</h2>
+  <p class="sub">أوفر أداة حساب بتقولك أنهي طريق أوفر في التحويل، مباشر ولا عن طريق الدولار، وبتقولك هتوفّر قد إيه. التطبيق ما بيحوّلش فلوس ولا بيمسكها، والتحويل نفسه المستخدم بيعمله في بنكه.</p>
+  <div class="grid g2">
+    <div class="card"><h3>الاسم</h3><p>عربي <b>أوفر</b>، وإنجليزي <b class="num">Awfar</b>. الاسم الإنجليزي بيتكتب كده بالظبط، بحرف A كابيتال والباقي small.</p></div>
+    <div class="card"><h3>الشعار</h3><p style="font-family:var(--fh);font-size:22px;font-weight:700">قبل ما تحوّل، اعرف الأوفر</p><p class="num muted" style="font-size:16px">Know the cheaper route before you convert.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>اللوجو: يساوي الأوفر</h2>
+  <p class="sub">اللوجو علامة يساوي، والخط التحتاني فيها أقصر ودهبي. المعنى إن التطبيق بيعمل الحسبة، والأقل هو الأوفر.</p>
+  <div class="grid g2">
+    <div class="stage white">
+      <div class="lockup" dir="rtl"><svg aria-hidden="true"><use href="#logo"/></svg><span class="wm">أوفر</span></div>
+      <div class="lockup" dir="ltr"><svg aria-hidden="true"><use href="#logo"/></svg><span class="wm">Awfar</span></div>
+    </div>
+    <div class="stage dark">
+      <div class="lockup" dir="rtl"><svg aria-hidden="true"><use href="#logo"/></svg><span class="wm">أوفر</span></div>
+      <div class="lockup" dir="ltr"><svg aria-hidden="true"><use href="#logo"/></svg><span class="wm">Awfar</span></div>
+    </div>
+    <div class="stage light">
+      <div class="lockup stack" dir="rtl"><div class="lockup"><svg aria-hidden="true"><use href="#logo"/></svg><span class="wm">أوفر</span></div><span class="sl">قبل ما تحوّل، اعرف الأوفر</span></div>
+    </div>
+    <div class="stage light">
+      <div class="lockup" style="color:#0F1F1C"><svg aria-hidden="true" style="width:72px;height:72px"><use href="#mark"/></svg><span class="small muted">العلامة لوحدها على خلفية فاتحة، والخط العلوي بلون الحبر</span></div>
+    </div>
+  </div>
+
+  <h3 style="margin:26px 0 12px">أيقونة التطبيق</h3>
+  <div class="icons">
+    <figure><svg width="120" height="120" aria-hidden="true"><use href="#logo"/></svg><span class="num">512 · store</span></figure>
+    <figure><svg width="72" height="72" aria-hidden="true"><use href="#logo"/></svg><span class="num">180 · home screen</span></figure>
+    <figure><svg width="48" height="48" aria-hidden="true"><use href="#logo"/></svg><span class="num">48</span></figure>
+    <figure><svg width="32" height="32" aria-hidden="true"><use href="#logo"/></svg><span class="num">32 · favicon</span></figure>
+    <figure><svg width="16" height="16" aria-hidden="true"><use href="#logo"/></svg><span class="num">16</span></figure>
+  </div>
+
+  <div class="grid g3" style="margin-top:22px">
+    <div class="card"><h3>المساحة الفاضية حوالين اللوجو</h3><p class="small muted">أقل مساحة فاضية حوالين اللوجو من كل ناحية تبقى قد ارتفاع الخط الدهبي مرتين.</p></div>
+    <div class="card"><h3>أصغر مقاس</h3><p class="small muted">الأيقونة لوحدها ما تصغرش عن <span class="num">16px</span>. واللوجو بالاسم ما يصغرش عن ارتفاع <span class="num">24px</span>.</p></div>
+    <div class="card"><h3>اتجاه اللوجو</h3><p class="small muted">في الواجهة العربي الأيقونة بتيجي يمين الاسم، وفي الإنجليزي بتيجي شماله. والعلامة نفسها عمرها ما تتقلب.</p></div>
+  </div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card do"><h3>✓ مسموح</h3><ul class="clean small"><li>اللوجو بالألوان الأصلية على خلفية فاتحة أو على خلفية الحبر</li><li>العلامة لوحدها لما يكون المكان ضيق</li></ul></div>
+    <div class="card dont"><h3>✗ ممنوع</h3><ul class="clean small"><li>تغيير ألوان العلامة، أو قلبها، أو مطّها</li><li>إن الخطين يبقوا بنفس الطول، لأن ده بيضيّع المعنى</li><li>إضافة ظل أو gradient على العلامة</li></ul></div>
+  </div>
+  <p class="small muted" style="margin-top:12px">الاسم مكتوب حالياً بخط <span class="num">Readex Pro</span>. وقبل التسليم النهائي، الحروف هتتحوّل لـ <span class="num">paths</span> جوه ملف <span class="num">SVG</span>. وما اتعملش أي بحث عن الـ trademark.</p>
+</section>
+
+<section>
+  <h2>الألوان</h2>
+  <p class="sub">الأخضر للحساب والفلوس اللي اتوفرت. والدهبي بيظهر على التوفير بس، زي مبلغ التوفير وشارة "الأوفر".</p>
+  <div class="grid g5">
+    <div class="sw"><div class="c" style="background:#0B7A63"></div><div class="t"><b>أخضر أوفر</b><code class="num">#0B7A63</code><div class="muted">الأساسي</div></div></div>
+    <div class="sw"><div class="c" style="background:#F4B740"></div><div class="t"><b>دهبي التوفير</b><code class="num">#F4B740</code><div class="muted">مميِّز</div></div></div>
+    <div class="sw"><div class="c" style="background:#0F1F1C"></div><div class="t"><b>حبر</b><code class="num">#0F1F1C</code><div class="muted">النصوص</div></div></div>
+    <div class="sw"><div class="c" style="background:#F7F6F2"></div><div class="t"><b>ورق</b><code class="num">#F7F6F2</code><div class="muted">الخلفية</div></div></div>
+    <div class="sw"><div class="c" style="background:#E3F2EC"></div><div class="t"><b>أخضر فاتح</b><code class="num">#E3F2EC</code><div class="muted">الكارت الأوفر</div></div></div>
+  </div>
+  <div class="rule" style="margin-top:16px"><b>قاعدة الدهبي، ومعتمدة من الفريق:</b> الدهبي <span class="num">#F4B740</span> يتستخدم خلفية أو علامة بس، وتحته نص بالحبر الغامق. وعمره ما يتكتب بيه نص على أبيض، لأن تباينه هناك <span class="num">1.80:1</span> بس. ونفس القاعدة دي بتمشي على أي لون accent.</div>
+
+  <h3 style="margin:24px 0 12px">الألوان الكاملة للفاتح والغامق</h3>
+  <table class="t">
+    <thead><tr><th>الاستخدام</th><th>الوضع الفاتح</th><th>الوضع الليلي</th></tr></thead>
+    <tbody>
+      <tr><td>خلفية الصفحة</td><td><span class="dot" style="background:#F7F6F2"></span><span class="num">#F7F6F2</span></td><td><span class="dot" style="background:#0E1715"></span><span class="num">#0E1715</span></td></tr>
+      <tr><td>الكروت والخانات</td><td><span class="dot" style="background:#FFFFFF"></span><span class="num">#FFFFFF</span></td><td><span class="dot" style="background:#16221F"></span><span class="num">#16221F</span></td></tr>
+      <tr><td>النص الأساسي</td><td><span class="dot" style="background:#0F1F1C"></span><span class="num">#0F1F1C</span></td><td><span class="dot" style="background:#E8EFEC"></span><span class="num">#E8EFEC</span></td></tr>
+      <tr><td>النص الثانوي والـ labels</td><td><span class="dot" style="background:#4A5A56"></span><span class="num">#4A5A56</span></td><td><span class="dot" style="background:#A9B8B3"></span><span class="num">#A9B8B3</span></td></tr>
+      <tr><td>الـ placeholder</td><td><span class="dot" style="background:#6B7A76"></span><span class="num">#6B7A76</span></td><td><span class="dot" style="background:#8E9D98"></span><span class="num">#8E9D98</span></td></tr>
+      <tr><td>الحدود والفواصل</td><td><span class="dot" style="background:#E4E2DB"></span><span class="num">#E4E2DB</span></td><td><span class="dot" style="background:#2A3A36"></span><span class="num">#2A3A36</span></td></tr>
+      <tr><td>الأخضر كنص أو حدود</td><td><span class="dot" style="background:#0B7A63"></span><span class="num">#0B7A63</span></td><td><span class="dot" style="background:#3CC3A0"></span><span class="num">#3CC3A0</span></td></tr>
+      <tr><td>خلفية الزرار الأساسي، والنص عليه أبيض</td><td><span class="dot" style="background:#0B7A63"></span><span class="num">#0B7A63</span></td><td><span class="dot" style="background:#0B7A63"></span><span class="num">#0B7A63</span></td></tr>
+      <tr><td>الزرار وقت الـ hover أو الضغط</td><td><span class="dot" style="background:#075443"></span><span class="num">#075443</span></td><td><span class="dot" style="background:#096A56"></span><span class="num">#096A56</span></td></tr>
+      <tr><td>خلفية الكارت الأوفر</td><td><span class="dot" style="background:#E3F2EC"></span><span class="num">#E3F2EC</span></td><td><span class="dot" style="background:#12342C"></span><span class="num">#12342C</span></td></tr>
+      <tr><td>الدهبي، وتحته نص <span class="num">#0F1F1C</span></td><td><span class="dot" style="background:#F4B740"></span><span class="num">#F4B740</span></td><td><span class="dot" style="background:#F4B740"></span><span class="num">#F4B740</span></td></tr>
+      <tr><td>الأخطاء</td><td><span class="dot" style="background:#C0392B"></span><span class="num">#C0392B</span></td><td><span class="dot" style="background:#F07A6B"></span><span class="num">#F07A6B</span></td></tr>
+    </tbody>
+  </table>
+  <p class="small muted" style="margin-top:10px">التباين اتحسب بمعادلة <span class="num">WCAG</span>. في الفاتح: الأخضر على الأبيض <span class="num">5.28</span>، والنص الثانوي <span class="num">7.27</span>، والـ placeholder <span class="num">4.50</span>، والأحمر <span class="num">5.44</span>، والحبر على الدهبي <span class="num">9.48</span>. وفي الليلي: النص <span class="num">14.02</span>، والنص الثانوي <span class="num">7.95</span>، والأخضر <span class="num">7.41</span>، والأحمر <span class="num">6.00</span>. كلهم بيعدّوا <span class="num">AA</span>.</p>
+</section>
+
+<section>
+  <h2>الخطوط</h2>
+  <p class="sub">خطين، وكل خط فيهم بيدعم العربي والإنجليزي. والاتنين مجانيين من <span class="num">Google Fonts</span> وبرخصة <span class="num">OFL</span>.</p>
+  <div class="grid g2">
+    <div class="card"><span class="chip soft">العناوين والأرقام الكبيرة</span><p style="font-family:var(--fh);font-weight:700;font-size:34px;margin-top:10px">أوفر <span class="num">6,000.00</span></p><p class="num" style="font-family:var(--fh);font-weight:700;font-size:26px">Awfar</p><p class="small muted">خط <span class="num">Readex Pro</span> بوزن <span class="num">500</span> و<span class="num">700</span> بس.</p></div>
+    <div class="card"><span class="chip soft">النصوص والـ labels والخانات</span><p style="font-size:19px;margin-top:10px">اكتب مصاريفك وأسعار بنكك، وأوفر هيقولك أنهي طريق أوفر.</p><p class="num muted" style="font-size:16px">Enter your expenses and today's rates.</p><p class="small muted">خط <span class="num">IBM Plex Sans Arabic</span> بوزن <span class="num">400</span> و<span class="num">500</span> و<span class="num">600</span> بس.</p></div>
+  </div>
+  <div class="rule" style="margin-top:16px"><b>قاعدة الأوزان، ومعتمدة من الفريق:</b> بنحمّل الأوزان المكتوبة فوق دي بس، يعني خمس أوزان في الخطين، عشان التحميل يبقى خفيف.</div>
+  <table class="t" style="margin-top:16px">
+    <thead><tr><th>الاستخدام</th><th>الخط</th><th>الحجم</th></tr></thead>
+    <tbody>
+      <tr><td>المبلغ الكبير في كارت النتيجة</td><td><span class="num">Readex 700</span></td><td><span class="num">30px</span></td></tr>
+      <tr><td>عنوان الشاشة واسم التطبيق</td><td><span class="num">Readex 700</span></td><td><span class="num">20–24px</span></td></tr>
+      <tr><td>مبالغ كروت المقارنة</td><td><span class="num">Readex 700</span></td><td><span class="num">22px</span></td></tr>
+      <tr><td>عنوان القسم</td><td><span class="num">Readex 500</span></td><td><span class="num">16px</span></td></tr>
+      <tr><td>النص العادي والخانات</td><td><span class="num">Plex 400</span></td><td><span class="num">15–16px</span></td></tr>
+      <tr><td>الـ labels</td><td><span class="num">Plex 500</span></td><td><span class="num">13px</span></td></tr>
+      <tr><td>الأزرار</td><td><span class="num">Plex 600</span></td><td><span class="num">14–15px</span></td></tr>
+    </tbody>
+  </table>
+  <p class="small muted" style="margin-top:10px">الأرقام بتتكتب بالأرقام العادية في اللغتين، زي <span class="num">1,234.50</span>، وبعرض ثابت عن طريق <span class="num">tabular-nums</span>.</p>
+</section>
+
+<section style="border-bottom:0">
+  <h2>نبرة الكلام</h2>
+  <div class="grid g3">
+    <div class="card"><h3>الأرقام قبل الكلام</h3><p class="small muted">أول حاجة المستخدم يشوفها هي الطريق الأوفر وهيوفّر قد إيه.</p></div>
+    <div class="card"><h3>واضح وودود</h3><p class="small muted">كلام بسيط قريب من العامية، من غير مصطلحات بنوك. بنقول "مباشر" و"عن طريق الدولار".</p></div>
+    <div class="card"><h3>أداة حساب وبس</h3><p class="small muted">ما فيش "حوّل دلوقتي" ولا "ابعت"، ولا أي وعد بسعر مضمون.</p></div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">أوفر · هوية بصرية v1.0 · اعتمدها الـ Boss يوم <span class="num">2026-12-18</span> · من الـ UI/UX Designer</div></footer>
+</body>
+</html>
