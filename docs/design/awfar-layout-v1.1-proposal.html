@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أوفر · اقتراح ترتيب الصفحة v1.1</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--brand:#0B7A63;--gold:#F4B740;--ink:#0F1F1C;--ink2:#4A5A56;--paper:#F7F6F2;--tint:#E3F2EC;--line:#E4E2DB;--surface:#fff;--danger:#C0392B;
+--fh:'Readex Pro','IBM Plex Sans Arabic',system-ui,sans-serif;--fb:'IBM Plex Sans Arabic','Readex Pro',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fb);font-size:14px}
+.num{direction:ltr;unicode-bidi:isolate;display:inline-block;font-variant-numeric:tabular-nums}
+/* page */
+.top{max-width:1360px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:10px}
+.top .name{font-family:var(--fh);font-weight:700;font-size:22px}
+.top .sp{flex:1}
+.tbtn{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:13px}
+.page{max-width:1360px;margin:0 auto;padding:0 24px 16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+@media (max-width:1023px){ .col.c3{align-items:start} }
+.col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+h2{font-family:var(--fh);font-weight:700;font-size:16px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.st{width:22px;height:22px;border-radius:50%;background:var(--tint);color:var(--brand);display:grid;place-items:center;font-size:12px}
+.lab{font-size:12px;color:var(--ink2);margin:6px 0 4px}
+.f{white-space:nowrap;overflow:hidden;height:38px;border:1px solid var(--line);border-radius:10px;display:flex;align-items:center;padding:0 10px;background:#fff;gap:6px}
+.f .c{font-size:11px;color:var(--ink2);margin-inline-start:auto}
+.row{display:flex;gap:8px;align-items:center}
+.row>*{flex:1;min-width:0}
+.sw{flex:0 0 38px;height:38px;border:1px solid var(--line);border-radius:10px;display:grid;place-items:center}
+.seg{display:inline-flex;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg span{padding:5px 14px;border-radius:999px;font-weight:600;font-size:13px}
+.seg .on{background:var(--brand);color:#fff}
+.hint{font-size:12px;color:var(--ink2);margin-top:6px}
+.chip{font-size:11px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-inline-start:auto;font-family:var(--fb);font-weight:500}
+.x{flex:0 0 22px;color:var(--danger);text-align:center}
+.add{flex:0 0 auto;background:var(--brand);color:#fff;border-radius:10px;height:38px;padding:0 14px;display:grid;place-items:center;font-weight:600}
+.tot{display:flex;justify-content:space-between;border-top:1px solid var(--line);margin-top:10px;padding-top:8px;font-weight:600}
+.tot b{font-family:var(--fh);font-size:16px}
+/* rates */
+.bank{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:10px}
+.bh{display:flex;align-items:center;gap:8px}
+.flag{width:28px;height:20px;border-radius:3px;box-shadow:0 0 0 1px rgba(15,31,28,.12);overflow:hidden;flex:0 0 28px}
+.bn{font-family:var(--fh);font-weight:700;font-size:15px}
+.role{font-size:11px;color:var(--ink2);margin-inline-start:auto}
+.rf{display:flex;align-items:center;gap:6px;direction:ltr}
+.rf .k{font-size:12px;font-weight:600;white-space:nowrap}
+.rf .f{flex:1;direction:ltr}
+.upd{font-size:12px;color:var(--ink2);margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)}
+/* results */
+.verdict{background:var(--brand);color:#fff;border-radius:22px;padding:14px 18px}
+.verdict .l{font-size:12px;opacity:.88}
+.verdict .r{font-family:var(--fh);font-weight:700;font-size:18px;margin:2px 0}
+.verdict .a{font-family:var(--fh);font-weight:700;font-size:30px;line-height:1.2}
+.pill{display:inline-block;background:var(--gold);color:var(--ink);border-radius:999px;padding:3px 12px;font-weight:600;font-size:13px;margin-top:6px}
+.vbtn{display:inline-block;border:1px solid rgba(255,255,255,.5);border-radius:10px;padding:6px 12px;font-weight:600;font-size:13px;margin-top:10px;margin-inline-start:8px}
+.path{border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin-top:8px}
+.path.best{border:2px solid var(--brand);background:var(--tint)}
+.ph{display:flex;align-items:center;font-weight:600}
+.badge{margin-inline-start:auto;background:var(--gold);border-radius:999px;font-size:11px;padding:1px 8px}
+.pa{font-family:var(--fh);font-weight:700;font-size:20px}
+.pf{font-size:11px;color:var(--ink2)}
+.bd{display:flex;align-items:center}
+.bd .chev{margin-inline-start:auto}
+.foot{max-width:1360px;margin:0 auto;padding:0 24px 12px;font-size:12px;color:var(--ink2);text-align:center}
+/* annotation */
+.note{max-width:1360px;margin:24px auto 40px;padding:0 24px}
+.note .box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 20px;font-size:14px;line-height:1.8}
+.note h3{font-family:var(--fh);margin:0 0 6px}
+.frame{outline:2px dashed #9aa;outline-offset:0}
+/* tablet */
+@media (max-width:1279px){ .verdict .a{font-size:26px} .pa{font-size:18px} }
+@media (max-width:1023px){
+  .page{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .col.c3{grid-column:1 / -1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:767px){
+  .page{grid-template-columns:1fr}
+  .col.c3{grid-column:auto;display:flex;order:-1}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="logo" viewBox="0 0 100 100"><rect width="100" height="100" rx="24" fill="#0B7A63"/><rect x="22" y="35" width="56" height="11" rx="5.5" fill="#fff"/><rect x="33" y="55" width="34" height="11" rx="5.5" fill="#F4B740"/></symbol>
+<symbol id="sa" viewBox="0 0 28 20"><rect width="28" height="20" fill="#006C35"/><g fill="none" stroke="#fff" stroke-linecap="round"><path d="M7.6 9.6c1.2.5 2.2-.6 3.3 0s2 .5 3-.1 2.1.6 3.2 0 2 .4 3.3-.1" stroke-width=".8"/><path d="M8.4 9.3V6.4M10.2 9.2V7.4M11.6 9.5V5.9M13.4 9.3V7.2M15 9.2V6.1M16.8 9.5V7.6M18.2 9.3V6.3M19.8 9.1V7.3" stroke-width=".75"/><path d="M7.8 13.6h10.6" stroke-width=".9"/><path d="M18.4 12.4v2.4" stroke-width=".8"/><path d="M18.9 13.6h1.6" stroke-width="1.3"/></g></symbol>
+<symbol id="eg" viewBox="0 0 28 20"><rect width="28" height="20" fill="#fff"/><rect width="28" height="6.67" fill="#CE1126"/><rect y="13.33" width="28" height="6.67" fill="#000"/><path d="M14 7.3c.55 0 .95.4.95.9v.35l1.9-.75-.55 1.5h.9l-1.35 1.55v1.6h-3.7v-1.6L10.8 9.3h.9l-.55-1.5 1.9.75V8.2c0-.5.4-.9.95-.9z" fill="#C09300"/></symbol>
+</defs></svg>
+
+<div id="screen">
+<header class="top">
+  <svg width="30" height="30"><use href="#logo"/></svg><span class="name">أوفر</span>
+  <span class="sp"></span>
+  <span class="tbtn">☾</span><span class="tbtn">EN</span>
+</header>
+
+<main class="page">
+  <!-- column 1 (start side): inputs -->
+  <div class="col c1">
+    <section class="card">
+      <h2><span class="st">1</span>التحويل</h2>
+      <div class="row">
+        <div><div class="lab">من</div><div class="f">السعودية<span class="c">⌄</span></div></div>
+        <div class="sw" style="margin-top:22px">⇆</div>
+        <div><div class="lab">إلى</div><div class="f">مصر<span class="c">⌄</span></div></div>
+      </div>
+      <div class="lab" style="margin-top:10px">مصاريفك مكتوبة بعملة</div>
+      <div class="seg"><span>EGP</span><span class="on">SAR</span><span>USD</span></div>
+      <div class="hint">هنحسبلك هيوصل كام <span class="num">EGP</span>.</div>
+    </section>
+    <section class="card">
+      <h2><span class="st">2</span>المصاريف الشهرية<span class="chip">بندين</span></h2>
+      <div class="row" style="margin-bottom:8px"><div class="f">مصاريف المدرسة</div><div class="f" style="flex:0 0 112px"><span class="num">50000</span><span class="c">SAR</span></div><span class="x">✕</span></div>
+      <div class="row" style="margin-bottom:8px"><div class="f">الإيجار</div><div class="f" style="flex:0 0 112px"><span class="num">30000</span><span class="c">SAR</span></div><span class="x">✕</span></div>
+      <div class="row"><div class="f" style="color:#6B7A76">اسم المصروف</div><div class="f" style="flex:0 0 92px;color:#6B7A76">المبلغ<span class="c">SAR</span></div><span class="add">+ أضف</span></div>
+      <div class="tot"><span>الإجمالي</span><b class="num">80,000 SAR</b></div>
+    </section>
+  </div>
+
+  <!-- column 2: rates, always beside the inputs -->
+  <div class="col c2">
+    <section class="card">
+      <h2><span class="st">3</span>أسعار النهارده</h2>
+      <div class="hint" style="margin-top:-6px">اكتب الأسعار من بنكك</div>
+      <div class="bank">
+        <div class="bh"><svg class="flag"><use href="#sa"/></svg><span class="bn">الراجحي</span><span>✎</span><span class="role">بنك الإرسال</span></div>
+        <div class="lab">تحويل مباشر</div>
+        <div class="rf"><span class="k">1 SAR =</span><div class="f">13</div><span class="k">EGP</span></div>
+        <div class="lab">بيبيعلك الدولار بـ</div>
+        <div class="rf"><span class="k">1 USD =</span><div class="f">3.75</div><span class="k">SAR</span></div>
+      </div>
+      <div class="bank">
+        <div class="bh"><svg class="flag"><use href="#eg"/></svg><span class="bn">البنك الأهلي</span><span>✎</span><span class="role">بنك الاستلام</span></div>
+        <div class="lab">بيشتري منك الدولار بـ</div>
+        <div class="rf"><span class="k">1 USD =</span><div class="f">50</div><span class="k">EGP</span></div>
+      </div>
+      <div class="upd">آخر تحديث للأسعار: <span class="num">18</span> ديسمبر <span class="num">2026</span>، <span class="num">9:37</span> م</div>
+    </section>
+  </div>
+
+  <!-- column 3 (end side): results -->
+  <div class="col c3">
+    <section class="verdict">
+      <div class="l">الأوفر ليك</div>
+      <div class="r">عن طريق الدولار</div>
+      <div class="l">هيوصل</div>
+      <div class="a num">1,066,666.67 EGP</div>
+      <span class="pill">هيوصل زيادة <span class="num">26,666.67 EGP</span> · <span class="num">2.5%</span></span><span class="vbtn">⤴ شارك النتيجة</span>
+    </section>
+    <div>
+      <section class="card">
+        <h2><span class="st">4</span>المقارنة</h2>
+        <div class="path best"><div class="ph">عن طريق الدولار<span class="badge">الأوفر</span></div><div class="pa num">1,066,666.67 EGP</div><div class="pf">إزاي اتحسبت؟ <span class="num">80,000 SAR ÷ 3.75 × 50.00</span></div></div>
+        <div class="path"><div class="ph">مباشر</div><div class="pa num">1,040,000.00 EGP</div><div class="pf">إزاي اتحسبت؟ <span class="num">80,000 SAR × 13.00</span></div></div>
+      </section>
+      <section class="card bd" style="margin-top:16px"><h2 style="margin:0"><span class="st">5</span>التفاصيل لكل مصروف</h2><span class="chev">⌄</span></section>
+    </div>
+  </div>
+</main>
+<div class="foot">جميع الحقوق محفوظة · <span class="num">© 2026 Wafiq M. Abdulrahman</span></div>
+</div>
+
+<div class="note"><div class="box">
+  <h3>اقتراح ترتيب الصفحة v1.1</h3>
+  <ul>
+    <li>الديسكتوب والتابلت بالعرض من <span class="num">1024px</span>: تلات أعمدة بعرض الصفحة كلها لحد <span class="num">1360px</span>. التحويل والمصاريف، وجنبهم الأسعار، وبعدهم النتيجة والمقارنة.</li>
+    <li>الهدف: كل حاجة تبان من غير scroll على شاشة <span class="num">1280×800</span>، وأي تغيير في سعر يبان أثره في النتيجة على طول.</li>
+    <li>التابلت بالطول من <span class="num">768</span> لحد <span class="num">1023px</span>: عمودين، المدخلات جنب الأسعار، والنتيجة والمقارنة تحتهم جنب بعض.</li>
+    <li>الموبايل: زي ما هو، عمود واحد والنتيجة فوق.</li>
+    <li>الحاجات اللي بتتغير: المسافات بقت أصغر شوية، والخانات ارتفاعها <span class="num">38px</span> بدل <span class="num">44px</span> على الديسكتوب بس. وجدول التفاصيل مقفول تحت المقارنة.</li>
+  </ul>
+</div></div>
+</body>
+</html>
